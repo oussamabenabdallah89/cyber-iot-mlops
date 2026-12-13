@@ -14,7 +14,7 @@ Classifier un flux réseau en normal ou suspect, comparer deux modèles, puis d�
 
 La Random Forest retenue détecte 1 258 attaques sur 1 262 et produit 23 fausses alertes sur 2 391 connexions normales du test dédupliqué. Ces résultats expérimentaux ne constituent pas une validation en réseau réel.
 
-MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API FastAPI charge cette version précise et valide les requêtes. Trente-deux tests passent dans l'environnement MLflow/API. L'image Docker est construite et le conteneur est healthy : 32 tests passent aussi sous Linux, 20 prédictions HTTP reproduisent les références et une requête invalide est rejetée en 422. La barrière de qualité compte désormais 40 tests sans saut et 89,22 % de couverture combinée du cœur applicatif et de l'ingestion. Le pipeline GitHub Actions est préparé et sa chaîne est validée localement depuis une copie propre, avec déploiement de test. Sa première exécution distante est en cours de préparation. Les tableaux de bord et le suivi automatique de tous les futurs entraînements restent à intégrer.
+MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API FastAPI charge cette version précise et valide les requêtes. Trente-deux tests passent dans l'environnement MLflow/API. L'image Docker est construite et le conteneur est healthy : 32 tests passent aussi sous Linux, 20 prédictions HTTP reproduisent les références et une requête invalide est rejetée en 422. La barrière de qualité compte désormais 40 tests sans saut et 89,22 % de couverture combinée du cœur applicatif et de l'ingestion. Le pipeline GitHub Actions est préparé et sa chaîne est validée localement depuis une copie propre, avec déploiement de test. Une exécution distante GitHub Actions a réussi, avec les deux jobs qualité et déploiement de test. Les tableaux de bord et le suivi automatique de tous les futurs entraînements restent à intégrer.
 
 Consulter [le journal explicatif](reports/journal_avancement.md), [le bilan MLflow](reports/mlflow/etape_mlflow.md), [le bilan API](reports/api/etape_api.md), [le bilan Docker](reports/docker/etape_docker.md) et [les captures et figures du rapport](reports/captures/README.md).
 
@@ -31,7 +31,7 @@ docker compose up -d --build --wait --wait-timeout 120
 python scripts/check_docker_api.py
 ```
 
-La release `model-v1` est en cours de publication. Cette voie utilise le modèle exporté et n'exige pas de base MLflow préexistante. Les 20 références de contrôle proviennent de train. Pour conserver les expériences historiques dans une interface MLflow, suivre le bilan MLflow ; ce service est distinct de l'API autonome.
+La [release `model-v1`](https://github.com/oussamabenabdallah89/cyber-iot-mlops/releases/tag/model-v1) fournit le modèle versionné et son empreinte. Cette voie utilise le modèle exporté et n'exige pas de base MLflow préexistante. Les 20 références de contrôle proviennent de train. Pour conserver les expériences historiques dans une interface MLflow, suivre le bilan MLflow ; ce service est distinct de l'API autonome.
 
 ## Tests et CI/CD
 

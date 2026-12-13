@@ -1,0 +1,21 @@
+{
+  "recorded_at_utc": "2026-12-13T23:26:58.785738+00:00",
+  "success": true,
+  "python": "3.12.16",
+  "system": "Linux",
+  "tools": {
+    "coverage": "7.18.0",
+    "ruff": "0.17.7"
+  },
+  "tests_run": 40,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "coverage_percent": 89.21832884097034,
+  "coverage_minimum": 80.0,
+  "lint_passed": true,
+  "coverage_scope": [
+    "src/cyber_iot/*.py",
+    "scripts/data_pipeline.py"
+  ]
+}

@@ -58,6 +58,6 @@
 
 **Résultat local.** 40 tests réussis sous Linux, zéro test ignoré, Ruff réussi ; couverture combinée lignes et branches de 89,22 % sur le paquet applicatif et l'ingestion. Le seuil a aussi été vérifié avec un contrôle négatif. Une copie propre reconstruit et lance le service sur 8002, reproduit les 20 références HTTP et refuse une entrée invalide. L'environnement de test est ensuite arrêté. Les données et résultats métier initiaux sont conservés.
 
-**Publication.** L'étudiante a choisi un dépôt public sur son compte. Le dépôt cyber-iot-mlops est créé ; le code, l'artefact versionné et l'exécution distante sont en cours de publication. Voir [le bilan CI et ses limites](ci/etape_ci.md).
+**Publication.** L'étudiante a choisi un dépôt public sur son compte. Le dépôt cyber-iot-mlops est créé ; le code et la release model-v1 sont publiés. Une exécution distante réussie confirme les 40 tests, la couverture et le déploiement avec le vrai modèle. Voir [le bilan CI et ses limites](ci/etape_ci.md).
 
-**Suite.** Vérifier l'exécution réelle sur GitHub, sauvegarder ses captures et passer à l'observabilité.
+**Suite.** Vérifier le nouveau push sur main après mise à jour de l'action d'archivage, puis passer à l'observabilité : métriques, Prometheus, Grafana et logs centralisés.

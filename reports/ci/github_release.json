@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/oussamabenabdallah89/cyber-iot-mlops",
+  "release_url": "https://github.com/oussamabenabdallah89/cyber-iot-mlops/releases/tag/model-v1",
+  "release_id": 480907790,
+  "asset_id": 876874066,
+  "asset_url": "https://github.com/oussamabenabdallah89/cyber-iot-mlops/releases/download/model-v1/model-v1.zip",
+  "archive_sha256": "121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb",
+  "asset_size_bytes": 1056288,
+  "variables_configured": true
+}

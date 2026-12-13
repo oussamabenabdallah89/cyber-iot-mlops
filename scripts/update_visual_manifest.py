@@ -10,12 +10,14 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 items = []
 for folder in ["captures", "figures"]:
-    for path in sorted((ROOT / "reports" / folder).glob("*.png")):
+    for path in sorted(p for p in (ROOT / "reports" / folder).iterdir() if p.suffix.lower() in {".png", ".jpg"}):
         with Image.open(path) as image:
             size = list(image.size)
         kind = "figure calculée depuis results.json"
         if folder == "captures":
             kind = ("capture réelle de Docker Desktop" if path.name == "08_docker_conteneur.png"
+                    else "capture réelle de Coverage.py" if "couverture" in path.name
+                    else "capture réelle de GitHub" if "github" in path.name
                     else "capture réelle de MLflow" if "mlflow" in path.name
                     else "capture réelle de Swagger UI et de notre API")
         items.append({

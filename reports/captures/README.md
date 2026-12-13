@@ -104,9 +104,32 @@ Légende proposée : « Le endpoint /model confirme l'export de la version 1 du 
 
 Section du rapport : reproductibilité et traçabilité du déploiement.
 
+## Capture 11 - Couverture des tests
+
+![Couverture réelle du cœur applicatif et de l'ingestion](11_couverture_tests.jpg)
+
+Légende proposée : « Rapport Coverage.py sous Linux : 90,58 % des lignes et 84,18 % des branches couvertes, soit 89,22 % combinés. Les 40 tests réussissent sans saut et le seuil bloquant est fixé à 80 %. »
+
+Section du rapport : tests et qualité logicielle. Le périmètre comprend tout le paquet cyber_iot et le script d'ingestion ; les scripts d'orchestration ne sont pas inclus dans ce pourcentage. Le rapport complet conserve les lignes et branches non exécutées.
+
+## Capture 12 - Artefact du modèle versionné sur GitHub
+
+![Release du modèle avec archive et empreinte SHA-256](12_github_modele_versionne.jpg)
+
+Légende proposée : « Release model-v1 : export portable de la version 1 du registre MLflow, archive de déploiement et empreinte SHA-256. La provenance UCI et la licence des données sont citées. »
+
+Section du rapport : versionnage et livraison du modèle. Cette archive est distincte du code Git et ne contient pas les données brutes.
+
+## Capture 13 - Pipeline GitHub Actions réussi
+
+![Les deux jobs de qualité et de déploiement de test réussissent](13_github_actions_reussite.jpg)
+
+Légende proposée : « Exécution réelle GitHub Actions n° 3 : le job qualité puis le déploiement du modèle en environnement de test réussissent. Deux artefacts conservent les preuves de test et de déploiement. »
+
+Section du rapport : automatisation CI/CD. Cette exécution est un déclenchement manuel sur main ; le workflow est aussi configuré pour les push et pull requests. L'avertissement de version Node.js visible dans cette première exécution a motivé le passage de upload-artifact v5 à v6. Le service sur le runner est temporaire, et ne constitue pas un hébergement permanent.
+
 ## Visuels à ajouter pendant les prochaines étapes
 
-- Tests et CI/CD : résultats réels et exécution réussie du pipeline.
 - Observabilité : tableaux de bord, métriques et logs réels.
 - Dérive : scénario, rapport de détection et mesures correctives.
 

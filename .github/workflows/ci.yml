@@ -37,7 +37,7 @@ jobs:
           fi
       - name: Conserver les résultats mesurés
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: qualite-${{ github.sha }}
           path: |
@@ -83,7 +83,7 @@ jobs:
           docker compose -p cyber-iot-ci logs --no-color > reports/ci/container.log
       - name: Conserver la preuve de déploiement de test
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: deploiement-test-${{ github.sha }}
           path: |

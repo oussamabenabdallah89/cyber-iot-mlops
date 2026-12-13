@@ -100,6 +100,36 @@
     "file_modified_utc": "2026-12-13T22:56:27.983222+00:00"
   },
   {
+    "file": "reports/captures/11_couverture_tests.jpg",
+    "kind": "capture réelle de Coverage.py",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "1b4679a2fb99de2d17dd04330ad7bddcd3a8b2a520f9b65057760ee95726096c",
+    "file_modified_utc": "2026-12-13T23:26:57.615558+00:00"
+  },
+  {
+    "file": "reports/captures/12_github_modele_versionne.jpg",
+    "kind": "capture réelle de GitHub",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "f4894a79bcd7dd883897edfaab6b55097048543cddb12ca3bd104ec354d69779",
+    "file_modified_utc": "2026-12-13T23:27:07.940397+00:00"
+  },
+  {
+    "file": "reports/captures/13_github_actions_reussite.jpg",
+    "kind": "capture réelle de GitHub",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "87d51ab4d89f9e97225f5399d75fac8341ba23785cc6f9a0b2fefe65cc689151",
+    "file_modified_utc": "2026-12-13T23:30:28.317398+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

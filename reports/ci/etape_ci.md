@@ -70,6 +70,10 @@ Pour conserver les rapports de cette alternative, monter un dossier local sur `/
 
 ## Publication et suite
 
-Le dépôt public `oussamabenabdallah89/cyber-iot-mlops` a été créé avec l'accord de l'étudiante. La publication du code, de la release et la vérification d'une exécution distante sont en cours. Les preuves locales ci-dessus ne sont pas présentées comme une exécution GitHub Actions.
+Le dépôt public `oussamabenabdallah89/cyber-iot-mlops` a été créé avec l'accord de l'étudiante. Le code et la [release model-v1](https://github.com/oussamabenabdallah89/cyber-iot-mlops/releases/tag/model-v1) sont publiés. Les deux variables de l'artefact sont configurées, dont l'identifiant d'asset 876874066. L'[exécution distante n° 3](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49178686466) est réussie : qualité et déploiement de test, y compris arrêt de l'environnement éphémère. Ses deux artefacts ont été téléchargés et leurs empreintes contrôlées ; `github_checks.json` confirme les 40 tests et 89,22 %, `github_deployment.json` confirme les 20 références conformes et le rejet 422. Les détails sont dans `github_execution.json`.
+
+Cette première exécution affichait un avertissement de dépréciation Node.js pour upload-artifact v5. L'action a été remplacée par v6, verrouillée sur son SHA officiel. La mise à jour est publiée sur main pour vérifier le déclenchement automatique par push. Les captures réelles et leurs légendes sont conservées dans `reports/captures/`.
+
+Les artefacts d'exécution GitHub expirent après 14 jours ; les résumés de preuve sont également enregistrés dans le projet. La release du modèle reste un artefact de livraison séparé.
 
 Prochaine étape après validation distante : métriques techniques et ML, Prometheus/Grafana, centralisation des logs, puis simulation de dérive.
