@@ -1,0 +1,53 @@
+[
+  {
+    "timestamp_utc": "2026-12-13T22:23:35.753411+00:00",
+    "level": "INFO",
+    "component": "api",
+    "event": "prediction",
+    "request_id": "fdb1e22ed8e448e29fd6142275021b88",
+    "model_version": "1",
+    "prediction": 1,
+    "attack_score": 1.0
+  },
+  {
+    "timestamp_utc": "2026-12-13T22:23:35.754412+00:00",
+    "level": "INFO",
+    "component": "api",
+    "event": "http_request",
+    "request_id": "fdb1e22ed8e448e29fd6142275021b88",
+    "method": "POST",
+    "path": "/predict",
+    "status": 200,
+    "duration_ms": 49.083
+  },
+  {
+    "timestamp_utc": "2026-12-13T22:24:01.060325+00:00",
+    "level": "WARNING",
+    "component": "api",
+    "event": "input_rejected",
+    "request_id": "c237ba1a2d10424ba704d34583cb08af",
+    "error_count": 1
+  },
+  {
+    "timestamp_utc": "2026-12-13T22:24:01.061325+00:00",
+    "level": "INFO",
+    "component": "api",
+    "event": "http_request",
+    "request_id": "c237ba1a2d10424ba704d34583cb08af",
+    "method": "POST",
+    "path": "/predict",
+    "status": 422,
+    "duration_ms": 0.844
+  },
+  {
+    "timestamp_utc": "2026-12-13T22:24:16.389190+00:00",
+    "level": "INFO",
+    "component": "api",
+    "event": "http_request",
+    "request_id": "4abd922c63174242a681ce70a2cc0729",
+    "method": "GET",
+    "path": "/model",
+    "status": 200,
+    "duration_ms": 1.06
+  }
+]

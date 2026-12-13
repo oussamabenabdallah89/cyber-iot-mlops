@@ -1,0 +1,97 @@
+name: Tests, couverture et image Linux
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Construire la cible de tests sans modèle ni données locales
+        run: docker build --target test -t cyber-iot-checks:${{ github.sha }} .
+      - name: Ruff, tests sans saut et couverture minimale de 80 %
+        run: |
+          mkdir -p reports/ci
+          docker run --rm -v "$PWD/reports/ci:/app/reports/ci" cyber-iot-checks:${{ github.sha }}
+      - name: Résumé de qualité
+        if: always()
+        run: |
+          if [ -f reports/ci/coverage.txt ]; then
+            echo '### Couverture du cœur applicatif et de l’ingestion' >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat reports/ci/coverage.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Conserver les résultats mesurés
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: qualite-${{ github.sha }}
+          path: |
+            reports/ci/checks.json
+            reports/ci/*.log
+            reports/ci/coverage.*
+            reports/ci/htmlcov/
+          if-no-files-found: warn
+          retention-days: 14
+
+  deploy-test:
+    name: Déployer et vérifier le vrai modèle en environnement de test
+    needs: quality
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      && vars.MODEL_BUNDLE_ASSET_ID != '' && vars.MODEL_BUNDLE_SHA256 != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_BUNDLE_ASSET_ID: ${{ vars.MODEL_BUNDLE_ASSET_ID }}
+      MODEL_BUNDLE_SHA256: ${{ vars.MODEL_BUNDLE_SHA256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Restaurer la version du modèle et vérifier les empreintes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p output
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$MODEL_BUNDLE_ASSET_ID" \
+            -H "Accept: application/octet-stream" > output/model-v1.zip
+          python3 scripts/model_bundle.py restore
+      - name: Construire et démarrer le service de test
+        run: docker compose -p cyber-iot-ci up -d --build --wait --wait-timeout 120
+      - name: Vérifier 20 références HTTP, la version et le refus 422
+        run: python3 scripts/check_docker_api.py
+      - name: Conserver les journaux
+        if: always()
+        run: |
+          mkdir -p reports/ci
+          docker compose -p cyber-iot-ci ps --format json > reports/ci/compose_ps.json
+          docker compose -p cyber-iot-ci logs --no-color > reports/ci/container.log
+      - name: Conserver la preuve de déploiement de test
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: deploiement-test-${{ github.sha }}
+          path: |
+            reports/docker/container_verification.json
+            reports/ci/compose_ps.json
+            reports/ci/container.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Arrêter l’environnement éphémère
+        if: always()
+        run: docker compose -p cyber-iot-ci down --volumes

@@ -1,0 +1,56 @@
+{
+  "name": "cyber-iot-mlops",
+  "networks": {
+    "default": {
+      "name": "cyber-iot-mlops_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "api": {
+      "build": {
+        "context": "C:\\Users\\Oussa\\OneDrive\\Documents\\ChatGPT\\PARCOUR OUSSAMA AI\\cyber-iot-mlops",
+        "dockerfile": "Dockerfile",
+        "target": "runtime"
+      },
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "MLFLOW_DISABLE_TELEMETRY": "true",
+        "MODEL_ARTIFACT_DIR": "/app/deployment/model"
+      },
+      "image": "cyber-iot-api:0.1.0",
+      "init": true,
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8000,
+          "published": "8001",
+          "protocol": "tcp"
+        }
+      ],
+      "read_only": true,
+      "restart": "unless-stopped",
+      "tmpfs": [
+        "/tmp:size=67108864,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "api-logs",
+          "target": "/app/runtime",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "api-logs": {
+      "name": "cyber-iot-mlops_api-logs"
+    }
+  }
+}

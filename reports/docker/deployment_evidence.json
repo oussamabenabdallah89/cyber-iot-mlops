@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-12-13T22:54:05.800377+00:00",
+  "container_name": "cyber-iot-mlops-api-1",
+  "container_id": "358efbcc816615cd1e2b949807dad0bfcc1baff44eec297f296651738d1ab1a0",
+  "health": "healthy",
+  "running_image_id": "sha256:c972e36577dceaa85bfd0df76ebcf51f7d5ea798cb01da56814756eb1134ea66",
+  "image_id": "sha256:c972e36577dceaa85bfd0df76ebcf51f7d5ea798cb01da56814756eb1134ea66",
+  "image_size_bytes": 1223315938,
+  "platform": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "machine": "x86_64"
+  },
+  "user_uid": "10001",
+  "root_filesystem_read_only": true,
+  "ports": {
+    "8000/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "8001"
+      }
+    ]
+  },
+  "mounts": [
+    {
+      "type": "volume",
+      "name": "cyber-iot-mlops_api-logs",
+      "destination": "/app/runtime"
+    }
+  ],
+  "pip_check": "No broken requirements found.",
+  "linux_tests_passed": 32,
+  "linux_tests_log_sha256": "912b1ba3504d2c9a5cf468f33000ebf28de7916379d44a5cde61b586cf9aba90",
+  "base_image": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+}

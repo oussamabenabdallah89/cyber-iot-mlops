@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-13T23:16:51.791765+00:00",
+  "success": true,
+  "execution": "local Docker, pas une exécution GitHub Actions",
+  "clean_context_without_model_before_tests": true,
+  "coverage_gate_negative_control_exit_code": 2,
+  "model_archive_sha256": "121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb",
+  "runtime_image_id": "sha256:504cffe741e515c392865aaa215a68a1580a4d6f5b42e1bd80d6484a3408212d",
+  "checks": {
+    "recorded_at_utc": "2026-12-13T23:17:02.188920+00:00",
+    "success": true,
+    "python": "3.12.16",
+    "system": "Linux",
+    "tools": {
+      "coverage": "7.18.0",
+      "ruff": "0.17.7"
+    },
+    "tests_run": 40,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "coverage_percent": 89.21832884097034,
+    "coverage_minimum": 80.0,
+    "lint_passed": true,
+    "coverage_scope": [
+      "src/cyber_iot/*.py",
+      "scripts/data_pipeline.py"
+    ]
+  },
+  "ephemeral_environment_removed": true,
+  "source_snapshot_sha256": "e7aa5d302ab2f3a737a363aa481b5e988940cd36d5fec31f6ac73addc14f6e97"
+}

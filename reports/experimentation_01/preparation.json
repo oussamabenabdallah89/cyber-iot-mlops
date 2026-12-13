@@ -1,0 +1,47 @@
+{
+  "raw_rows": 123117,
+  "feature_count": 81,
+  "excluded_columns": [
+    "Unnamed: 0",
+    "id.orig_p",
+    "id.resp_p",
+    "Attack_type"
+  ],
+  "binary_conflict_groups_removed": 7,
+  "binary_conflict_rows_removed": 503,
+  "duplicate_rows_removed_after_conflicts": 104349,
+  "clean_rows": 18265,
+  "clean_binary_counts": {
+    "0": 11952,
+    "1": 6313
+  },
+  "mixed_attack_family_groups": 3,
+  "seed": 42,
+  "partitions": {
+    "train": {
+      "rows": 10959,
+      "binary_counts": {
+        "0": 7171,
+        "1": 3788
+      },
+      "csv_sha256": "552d3931d3a8b8c993cf54c79bdd69b1d4df184f29e7e1626853957cd9d48907"
+    },
+    "validation": {
+      "rows": 3653,
+      "binary_counts": {
+        "0": 2390,
+        "1": 1263
+      },
+      "csv_sha256": "d381df2b91463f5a45036a05a1d3651767321881ff9b656f233823d24872b6c4"
+    },
+    "test": {
+      "rows": 3653,
+      "binary_counts": {
+        "0": 2391,
+        "1": 1262
+      },
+      "csv_sha256": "c232ebc022f00d086e10b9f6e8c2f117fcd6a130bee0518052d2c781573f6980"
+    }
+  },
+  "overlapping_groups": 0
+}

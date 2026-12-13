@@ -1,0 +1,6 @@
+# Versions utilisées pour la préparation et les premières expériences.
+numpy==1.26.4
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.5.2
+joblib==1.5.3

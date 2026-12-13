@@ -1,0 +1,47 @@
+{
+  "verified_at_utc": "2026-12-13T22:36:57.194434+00:00",
+  "mode": "ASGI TestClient, modèle réel chargé depuis MLflow",
+  "platform": "Windows",
+  "unit_tests": "Exécutés séparément ; voir le bilan de cette étape",
+  "health_status": 200,
+  "ready_status": 200,
+  "valid_predictions_checked": 20,
+  "scores_match_original_environment": true,
+  "decisions_match_original_environment": true,
+  "invalid_input_status": 422,
+  "request_id_in_response_and_header": true,
+  "model": {
+    "model_name": "cyber-iot-detector",
+    "model_version": "1",
+    "model_uri": "models:/cyber-iot-detector/1",
+    "model_origin": "mlflow_registry_export",
+    "decision_threshold": 0.46004213097780233,
+    "feature_count": 81,
+    "source_model_sha256": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+    "score_description": "Score d'attaque non calibré ; 1 désigne la classe suspecte"
+  },
+  "example_response": {
+    "request_id": "832be80c84ef4903b995c0c08d002886",
+    "model_name": "cyber-iot-detector",
+    "model_version": "1",
+    "decision_threshold": 0.46004213097780233,
+    "attack_score": 1.0,
+    "prediction": 1,
+    "label": "suspect"
+  },
+  "invalid_response": {
+    "detail": [
+      {
+        "loc": [
+          "body",
+          "features",
+          "proto"
+        ],
+        "type": "missing",
+        "msg": "Field required"
+      }
+    ],
+    "request_id": "427e0eda55e140b19c80889ce1a3258a"
+  },
+  "api_source_sha256": "f4930419f7cea24a5bf2a0c5745def08d6b1a8e6172af55dd221fe11f2138dee"
+}

@@ -1,0 +1,20 @@
+[run]
+branch = True
+source = src/cyber_iot, scripts
+data_file = reports/ci/.coverage
+
+[report]
+include = src/cyber_iot/*.py, scripts/data_pipeline.py
+show_missing = True
+precision = 2
+fail_under = 80
+
+[html]
+directory = reports/ci/htmlcov
+title = Cyber-IoT : couverture des tests
+
+[xml]
+output = reports/ci/coverage.xml
+
+[json]
+output = reports/ci/coverage.json

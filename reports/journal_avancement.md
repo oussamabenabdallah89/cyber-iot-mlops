@@ -1,0 +1,63 @@
+# Journal explicatif du projet
+
+## Étape 1 - Accès aux données et audit
+
+**Ce qui a été fait.** Téléchargement de RT-IoT2022, conservation du brut et de son empreinte, contrôle des colonnes, des classes, des valeurs manquantes et des doublons. Six tests locaux vérifiaient ce premier composant.
+
+**Pourquoi.** Une source publique doit être réellement accessible, documentée et contrôlée avant de développer le modèle.
+
+**Résultat.** 123 117 lignes, 83 variables originales et plusieurs problèmes de répétition à traiter.
+
+**Suite de cette étape.** Préparer une représentation exploitable et séparer les données sans entrées identiques communes.
+
+## Étape 2 - Préparation et comparaison des modèles
+
+**Ce qui a été fait.** Retrait des deux ports réseau et de l'index, mise en quarantaine de 503 lignes contradictoires, déduplication, séparation 60/20/20 et comparaison de quatre configurations appartenant à deux familles. Les traitements statistiques et poids de classes sont ajustés sur train. Les seuils et le candidat sont choisis sur validation.
+
+**Pourquoi.** Éviter que des doublons gonflent les scores et étudier le compromis entre attaques détectées et fausses alertes.
+
+**Résultat.** 18 265 connexions distinctes conservées. La Random Forest sélectionnée détecte 1 258 attaques sur 1 262 dans le test final, avec 23 fausses alertes sur 2 391 connexions normales. Douze tests réussissaient à ce stade. Ces résultats restent limités au découpage expérimental retenu.
+
+**Suite de cette étape.** Centraliser la traçabilité dans MLflow et enregistrer une version exploitable du modèle.
+
+## Étape 3 - MLflow et preuves pour le rapport
+
+**Ce qui a été fait.** Création d'un environnement MLflow séparé, import explicite des quatre configurations historiques et enregistrement de la version 1 du détecteur, avec prétraitement et seuil inclus. Les scores et décisions rechargés ont été comparés à une référence de l'environnement initial sur 20 exemples de train.
+
+**Pourquoi.** Rendre les résultats consultables, identifier le modèle chargé par la future API et conserver la provenance de chaque expérience.
+
+**Résultat.** Quatre runs terminés, une version de modèle, alias candidate, 15 tests réussis et cinq visuels prêts pour le rapport : trois captures MLflow et deux figures calculées. Un second import n'a créé aucun doublon. Voir [le bilan MLflow](mlflow/etape_mlflow.md) et [l'index des visuels](captures/README.md).
+
+**Prochaine étape.** Créer l'API FastAPI, charger la version enregistrée, valider les entrées et tester les prédictions et les erreurs. Continuer à sauvegarder des captures réelles avec leurs légendes.
+
+## Étape 4 - API de prédiction
+
+**Ce qui a été fait.** Création de l'API FastAPI, chargement de la version 1 depuis le registre avec contrôle de son empreinte, validation stricte des 81 variables et réponses identifiant le modèle. Les endpoints health, ready et model permettent de distinguer un processus vivant d'un modèle prêt. Les événements sont écrits en JSON avec un identifiant de requête.
+
+**Pourquoi.** Transformer le modèle en service utilisable et testable, tout en préservant son seuil, sa version et la traçabilité des erreurs.
+
+**Résultat.** 27 tests réussis et contrôle d'intégration sur 20 exemples de référence avec le vrai modèle MLflow. Quatre captures de l'API ont été ajoutées : documentation, prédiction 200, rejet 422 et version du modèle. Le corpus du rapport compte maintenant sept captures réelles et deux figures. Voir [le bilan API](api/etape_api.md).
+
+**Prochaine étape.** Conteneuriser le service avec Docker, vérifier son lancement reproductible et préparer l'automatisation des tests et du déploiement en CI/CD.
+
+## Étape 5 - Docker validé
+
+**Ce qui a été fait.** Construction de l'image et lancement par Compose après redémarrage de l'ordinateur. Le modèle version 1 est exporté avec ses empreintes et ses chemins portables. La base Python est verrouillée par digest. Le conteneur utilise le port local 8001, un utilisateur non root, un système de fichiers en lecture seule, un contrôle de disponibilité et un volume persistant de logs.
+
+**Pourquoi.** Exécuter le service sous Linux avec le même modèle, son prétraitement et son seuil, sans dépendre du registre local pendant les prédictions.
+
+**Résultat vérifié.** Conteneur healthy ; 32 tests réussis sous Linux ; dépendances cohérentes selon pip check. Les 20 références issues de train sont reproduites via HTTP et une requête invalide reçoit 422. Aucun nouvel entraînement ni nouvelle évaluation du test final. Une première exécution de la cible test a révélé un script d'ingestion absent de cette cible ; son ajout a permis aux 32 tests de passer. Trois captures réelles ajoutées : Docker Desktop, prédiction et provenance du modèle. Total : dix captures et deux figures. Voir [le bilan Docker](docker/etape_docker.md).
+
+**Prochaine étape.** Mesurer la couverture et préparer la CI/CD. Il faudra prévoir une source d'artefacts versionnée pour construire l'image depuis un dépôt propre, car le modèle exporté reste local et exclu de Git.
+
+## Étape 6 - Couverture et CI/CD
+
+**Ce qui a été fait.** Ajout de Coverage.py et Ruff, d'une barrière de couverture de 80 % et de tests d'intégration sur fixtures isolées. La cible Docker test se construit sans modèle local. Une archive du modèle avec manifeste et empreinte permet de préparer le déploiement depuis un dépôt propre. Le workflow GitHub Actions prévoit les contrôles sur push/PR et un déploiement de test sur main après succès.
+
+**Pourquoi.** Détecter les régressions automatiquement et vérifier que la solution ne dépend pas implicitement des fichiers de cet ordinateur.
+
+**Résultat local.** 40 tests réussis sous Linux, zéro test ignoré, Ruff réussi ; couverture combinée lignes et branches de 89,22 % sur le paquet applicatif et l'ingestion. Le seuil a aussi été vérifié avec un contrôle négatif. Une copie propre reconstruit et lance le service sur 8002, reproduit les 20 références HTTP et refuse une entrée invalide. L'environnement de test est ensuite arrêté. Les données et résultats métier initiaux sont conservés.
+
+**Publication.** L'étudiante a choisi un dépôt public sur son compte. Le dépôt cyber-iot-mlops est créé ; le code, l'artefact versionné et l'exécution distante sont en cours de publication. Voir [le bilan CI et ses limites](ci/etape_ci.md).
+
+**Suite.** Vérifier l'exécution réelle sur GitHub, sauvegarder ses captures et passer à l'observabilité.

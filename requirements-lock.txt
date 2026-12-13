@@ -1,0 +1,9 @@
+# Environnement vérifié avec Python 3.12.3 sous Windows.
+joblib==1.5.3
+numpy==1.26.4
+pandas==3.0.2
+python-dateutil==4.0.0
+scikit-learn==1.5.2
+scipy==1.17.1
+threadpoolctl==3.8.0
+tzdata==2026.6

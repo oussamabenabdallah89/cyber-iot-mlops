@@ -1,0 +1,3 @@
+# Outils de qualité uniquement, absents de l'image de production.
+coverage==7.18.0
+ruff==0.17.7

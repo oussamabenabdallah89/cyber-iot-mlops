@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-12-13T22:57:13.611611+00:00",
+  "compose_configuration_valid": true,
+  "unit_tests_passed_on_windows": 32,
+  "export_inference_matches_20_reference_rows_on_windows": true,
+  "image_built": true,
+  "linux_dependencies_resolved_in_docker": true,
+  "container_started_and_verified": true,
+  "blocker": null,
+  "files_sha256": {
+    "Dockerfile": "9d20fdbb399eb1792073515d15f47122068d28c840d6512d73a8c06c7bb8f460",
+    ".dockerignore": "ed29f28b0d25fbcce2161a48835f20c93bda8a896fa010deab2efe4755f5cb2f",
+    "docker-compose.yml": "a99ee44955060e1d41375bd5184c4459302ba20d00167dfe8220dfb4aeb2adb8",
+    "requirements-docker-lock.txt": "5ccbc8701b41e03044a1cc5766a7c8018630d34e3157de0a1c852cadd0d29005",
+    "scripts/start_docker.ps1": "4646d6160b6f3cbb303e596ae50533b707e4308bb66a900c6169862da1a63a5b",
+    "scripts/export_model_for_docker.py": "73d2c6cadbf9e7b841cfc7022a530f36b76b0525bd5812fba558fb5c9e932034",
+    "scripts/check_docker_api.py": "7f2f31ff301b713667d78a7b841487a18fc6f9ee3eddbcaabe208bfba11d7f1c"
+  },
+  "unit_tests_passed_on_linux": 32,
+  "http_reference_predictions_checked": 20,
+  "invalid_request_status": 422,
+  "captures_saved": 3,
+  "evidence_file": "reports/docker/deployment_evidence.json",
+  "http_verification_file": "reports/docker/container_verification.json"
+}

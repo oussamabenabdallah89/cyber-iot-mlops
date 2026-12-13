@@ -1,0 +1,113 @@
+# Captures et figures pour le rapport
+
+Visuels enregistrés le 13 décembre 2026 depuis notre propre solution. Les captures Docker Desktop, MLflow et FastAPI sont des images des interfaces locales, sans reconstitution ni modification des résultats affichés. Le fichier `manifest.json` conserve leurs dimensions, empreintes SHA-256 et dates de fichier en UTC.
+
+## Capture 1 - Expériences MLflow
+
+![Quatre configurations importées dans notre expérience MLflow](01_mlflow_experiences.png)
+
+Légende proposée : « Suivi des quatre configurations : deux régressions logistiques et deux forêts aléatoires. Le modèle retenu est associé au run random_forest_None. »
+
+Section du rapport : gestion des expériences et comparaison des modèles.
+
+Précision : les durées visibles sont celles de l'import des résultats dans MLflow. Les temps d'entraînement mesurés avant l'installation de MLflow sont conservés séparément dans la métrique `original_fit_seconds`. Les modèles des trois candidats non retenus n'avaient pas été sauvegardés ; leurs paramètres et résultats historiques sont importés, et le modèle retenu est le seul modèle enregistré.
+
+## Capture 2 - Résultats du modèle retenu
+
+![Métriques de test final du modèle sélectionné](02_mlflow_metriques_test.png)
+
+Légende proposée : « Métriques du test final importées dans MLflow pour le modèle sélectionné sur validation : rappel de 99,683 %, précision de 98,205 % et taux de fausses alertes de 0,962 %. »
+
+Section du rapport : évaluation, analyse des erreurs et traçabilité.
+
+Précision : la description visible indique explicitement qu'il s'agit d'un import historique, sans réentraînement ni nouvelle évaluation du test. Le champ Git automatiquement affiché par MLflow concerne le dépôt parent du workspace ; l'empreinte du code réellement utilisé pour l'entraînement et sa copie sont les références de provenance de cette expérience, jusqu'à la création d'un historique Git propre au projet.
+
+## Capture 3 - Registre et version du modèle
+
+![Version 1 du modèle avec l'alias candidate](03_mlflow_registre_version_1.png)
+
+Légende proposée : « Version 1 du modèle cyber-iot-detector dans le Model Registry. L'alias candidate pointe vers le modèle sélectionné ; les vérifications d'inférence et l'empreinte du modèle sont conservées dans ses tags. »
+
+Section du rapport : Model Registry et versionnage des modèles.
+
+Précision : l'alias candidate indique une candidature locale pour la prochaine étape. Cette capture précède le déploiement de l'API, désormais réalisé aux étapes suivantes.
+
+## Figure 1 - Comparaison sur validation
+
+![Comparaison des rappels et taux de fausses alertes sur validation](../figures/01_comparaison_validation.png)
+
+Légende proposée : « Comparaison des quatre configurations sur validation, après ajustement des seuils sous une contrainte expérimentale de 1 % de fausses alertes. »
+
+Section du rapport : sélection du modèle. Il s'agit d'une figure calculée depuis `reports/experimentation_01/results.json`, pas d'une capture d'écran. Les quatre configurations ont été comparées avant de consulter le test final.
+
+## Figure 2 - Matrice de confusion
+
+![Matrice de confusion du test final](../figures/02_matrice_confusion_test.png)
+
+Légende proposée : « Matrice de confusion de la Random Forest sur 3 653 connexions distinctes : 1 258 attaques détectées, quatre attaques manquées, 23 fausses alertes et 2 368 connexions normales correctement reconnues. »
+
+Section du rapport : analyse des erreurs. Figure calculée depuis les résultats déjà enregistrés, sans réévaluer le test.
+
+## Capture 4 - Documentation de l'API
+
+![Documentation interactive de notre API FastAPI](04_api_documentation.png)
+
+Légende proposée : « Documentation OpenAPI de notre service : état du processus, disponibilité du modèle, identification de sa version et endpoint de prédiction. »
+
+Section du rapport : déploiement et utilisation de l'API.
+
+## Capture 5 - Prédiction réussie
+
+![Réponse HTTP 200 d'une prédiction réelle](05_api_prediction_200.png)
+
+Légende proposée : « Requête de prédiction exécutée depuis Swagger UI. La réponse HTTP 200 identifie la version 1 du modèle, son seuil et la décision suspecte. L'identifiant de requête permet de retrouver l'événement dans les logs. »
+
+Section du rapport : validation du service et démonstration. Le score visible vaut 1 sur cet exemple ; il n'est pas présenté comme une certitude ni comme une probabilité calibrée.
+
+## Capture 6 - Requête invalide refusée
+
+![Réponse HTTP 422 à une requête incomplète](06_api_entree_invalide_422.png)
+
+Légende proposée : « Une requête vide est rejetée en HTTP 422 avant la prédiction, car l'objet features est requis. Le message identifie le champ manquant et porte un identifiant de requête. »
+
+Section du rapport : tests d'intégration et gestion des erreurs.
+
+## Capture 7 - Modèle réellement chargé
+
+![Version et empreinte du modèle exposées par l'API](07_api_version_modele.png)
+
+Légende proposée : « Le endpoint /model confirme la version précise chargée depuis le registre, son seuil, le nombre de variables et l'empreinte du modèle. »
+
+Section du rapport : traçabilité du déploiement.
+
+## Capture 8 - Conteneur Docker actif
+
+![Service API dans Docker Desktop](08_docker_conteneur.png)
+
+Légende proposée : « Le projet Compose cyber-iot-mlops exécute le service api-1 avec l'image cyber-iot-api:0.1.0 et le port 8001:8000. »
+
+Section du rapport : conteneurisation. La capture montre le service actif ; l'état healthy est conservé séparément dans `reports/docker/deployment_evidence.json`.
+
+## Capture 9 - Prédiction du service Docker
+
+![Prédiction HTTP 200 sur le port 8001](09_docker_prediction_200.png)
+
+Légende proposée : « Une requête exécutée sur l'API conteneurisée reçoit HTTP 200 avec la version 1 du détecteur, son seuil et un identifiant de requête. »
+
+Section du rapport : validation du déploiement. Le score d'attaque n'est pas une probabilité calibrée.
+
+## Capture 10 - Provenance du modèle embarqué
+
+![Version et empreinte dans le conteneur](10_docker_version_modele.png)
+
+Légende proposée : « Le endpoint /model confirme l'export de la version 1 du registre MLflow, les 81 variables et l'empreinte du modèle embarqué. »
+
+Section du rapport : reproductibilité et traçabilité du déploiement.
+
+## Visuels à ajouter pendant les prochaines étapes
+
+- Tests et CI/CD : résultats réels et exécution réussie du pipeline.
+- Observabilité : tableaux de bord, métriques et logs réels.
+- Dérive : scénario, rapport de détection et mesures correctives.
+
+Ces éléments ne sont pas encore capturés ; ils seront ajoutés après réalisation et vérification des composants correspondants.

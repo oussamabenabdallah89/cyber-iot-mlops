@@ -1,0 +1,23 @@
+{
+  "tracking_uri": "sqlite:///C:/Users/Oussa/OneDrive/Documents/ChatGPT/PARCOUR OUSSAMA AI/cyber-iot-mlops/runtime/mlflow.db",
+  "ui_url": "http://127.0.0.1:5055",
+  "experiment_id": "1",
+  "experiment_name": "Cyber-IoT - detection et fausses alertes",
+  "runs": {
+    "logistic_regression_0.1": "1ac53d690bec491bafd29ddbcf39dbed",
+    "logistic_regression_1.0": "377e00a5adde4bc2bf8312502c0c2e2c",
+    "random_forest_12": "c47546507f174c4caa9c7c550d3af97c",
+    "random_forest_None": "596d655f93114fc383dbcc98b8b807dc"
+  },
+  "run_count_for_this_import": 4,
+  "selected_run_id": "596d655f93114fc383dbcc98b8b807dc",
+  "registered_model": "cyber-iot-detector",
+  "version": 1,
+  "alias": "candidate",
+  "model_uri": "models:/cyber-iot-detector/1",
+  "model_source_sha256": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+  "import_results_sha256": "a2170b603af511228d495a2fefcbf954e6a7927f6cd5e552f69a624c28afac2a",
+  "reference_predictions_match": true,
+  "reference_rows": 20,
+  "origin": "historical_import_no_retraining_no_new_test"
+}

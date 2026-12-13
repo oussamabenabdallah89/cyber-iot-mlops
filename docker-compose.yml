@@ -1,0 +1,23 @@
+name: cyber-iot-mlops
+
+services:
+  api:
+    image: cyber-iot-api:0.1.0
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    environment:
+      MODEL_ARTIFACT_DIR: /app/deployment/model
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    volumes:
+      - api-logs:/app/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=67108864,mode=1777
+    init: true
+    restart: unless-stopped
+
+volumes:
+  api-logs:

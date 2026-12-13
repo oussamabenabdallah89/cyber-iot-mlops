@@ -1,0 +1,122 @@
+[
+  {
+    "file": "reports/captures/01_mlflow_experiences.png",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "903b75e2f175daa7efd8b7362ede834b4318abc4c7911bbf46966ecabde16751",
+    "file_modified_utc": "2026-12-13T22:12:21.819080+00:00"
+  },
+  {
+    "file": "reports/captures/02_mlflow_metriques_test.png",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "b5e62ffe24525292c11f7a8b9a2614f3eda8c383656eee8d11b6d670e0de89ac",
+    "file_modified_utc": "2026-12-13T22:12:40.829951+00:00"
+  },
+  {
+    "file": "reports/captures/03_mlflow_registre_version_1.png",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "8722986bcd1e7ef2d12cbe778eb4fadd787e47947e4c559bcf2792c4779dcfc0",
+    "file_modified_utc": "2026-12-13T22:12:53.841209+00:00"
+  },
+  {
+    "file": "reports/captures/04_api_documentation.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "e4d369b54a7def0c76bb4647aef3e163caf5b24e59ff98c4da9c1816dc75085f",
+    "file_modified_utc": "2026-12-13T22:23:30.053755+00:00"
+  },
+  {
+    "file": "reports/captures/05_api_prediction_200.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "9baeebf2439fcb46a6eda9717e1ebff7c1a0a49b76ad48f325da3b284041c9f9",
+    "file_modified_utc": "2026-12-13T22:23:57.220726+00:00"
+  },
+  {
+    "file": "reports/captures/06_api_entree_invalide_422.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "3f4380a668261d736b9883b6618d287858e482aeb7dc0bcd891d7840e29dfd24",
+    "file_modified_utc": "2026-12-13T22:24:08.402808+00:00"
+  },
+  {
+    "file": "reports/captures/07_api_version_modele.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "d513e9e455b7f65bc9e8ebd07b93437554940380b71a43b0d08a41cf2dc6074b",
+    "file_modified_utc": "2026-12-13T22:24:22.927951+00:00"
+  },
+  {
+    "file": "reports/captures/08_docker_conteneur.png",
+    "kind": "capture réelle de Docker Desktop",
+    "size_px": [
+      1536,
+      816
+    ],
+    "sha256": "e885c326e73668c771bc03186784f5c15a1824635872ebf6ea8fdc10d1ae47fd",
+    "file_modified_utc": "2026-12-13T22:56:01.395340+00:00"
+  },
+  {
+    "file": "reports/captures/09_docker_prediction_200.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "55bf5d865349396d734609ad68eb43d71830e97456a49467f6b143dafbfba3e8",
+    "file_modified_utc": "2026-12-13T22:56:19.220852+00:00"
+  },
+  {
+    "file": "reports/captures/10_docker_version_modele.png",
+    "kind": "capture réelle de Swagger UI et de notre API",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "9faf73af0d47a00d7e6bc442100d3c13ba956355e3708573eb626c21d96c0641",
+    "file_modified_utc": "2026-12-13T22:56:27.983222+00:00"
+  },
+  {
+    "file": "reports/figures/01_comparaison_validation.png",
+    "kind": "figure calculée depuis results.json",
+    "size_px": [
+      2200,
+      900
+    ],
+    "sha256": "5c94ae8af469d3f7da0639bf29dbc40a23b8a4d65566137134ad619cf51958c7",
+    "file_modified_utc": "2026-12-13T22:14:10.546068+00:00"
+  },
+  {
+    "file": "reports/figures/02_matrice_confusion_test.png",
+    "kind": "figure calculée depuis results.json",
+    "size_px": [
+      1400,
+      1080
+    ],
+    "sha256": "3521ed5081b377e72ee169a288c87de4dfd3e1d00cdff8b330b1efdad01e57e7",
+    "file_modified_utc": "2026-12-13T22:14:10.691004+00:00"
+  }
+]

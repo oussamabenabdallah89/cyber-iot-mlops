@@ -1,0 +1,26 @@
+# Contexte explicite : aucun environnement, donnée brute, secret ni journal local.
+**
+!Dockerfile
+!README.md
+!requirements-docker-lock.txt
+!requirements-dev-lock.txt
+!.coveragerc
+!pyproject.toml
+!src/
+!src/**
+!configs/
+!configs/**
+!examples/
+!examples/**
+!deployment/
+!deployment/model/
+!deployment/model/**
+!deployment/manifest.json
+!tests/
+!tests/**
+!scripts/
+!scripts/*.py
+**/__pycache__
+**/__pycache__/**
+**/*.pyc
+**/.env
