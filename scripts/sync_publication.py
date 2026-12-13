@@ -15,9 +15,9 @@ def main():
               or path.suffix in {".md", ".toml", ".yml"} or path.name.startswith("requirements"))]
     for name in ["src", "scripts", "tests", "configs", "examples", ".github", "reports"]:
         files.extend(path for path in (ROOT / name).rglob("*") if path.is_file()
-                     and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml", ".md", ".png", ".txt"}
+                     and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml", ".md", ".png", ".jpg", ".txt"}
                      and not {"__pycache__", "htmlcov"}.intersection(path.parts)
-                     and path.name not in {"baseline_coverage.json", "engine_diagnostic.json"})
+                     and path.name not in {"baseline_coverage.json", "engine_diagnostic.json", "preview_pid.txt"})
     for source in files:
         relative = source.relative_to(ROOT)
         destination = DESTINATION / relative
