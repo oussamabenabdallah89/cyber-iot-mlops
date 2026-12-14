@@ -91,3 +91,13 @@ Présentation enregistrée et revue : 15 diapositives, tableaux et graphiques é
 Guide_demonstration.md : parcours fonctionnel, commandes, résultats attendus, questions de soutenance et scénario vidéo de trois minutes. Controle_des_livrables.md : correspondance des exigences avec le rapport, les slides et les composants. La structure de code de l'énoncé est indicative ; aucune arborescence vide ni extension LLM n'est ajoutée. Capture GitHub n° 28 ajoutée ; manifeste de 30 visuels (28 captures et deux figures).
 
 Les fichiers Word/PDF et guides sont inclus dans la copie publique par sync_publication.py ; les intermédiaires de fabrication restent sous output/ hors Git. Aucun entraînement ni nouvelle évaluation du test final n'a été effectué pour ces livrables. Il reste à relire, exporter le PowerPoint, répéter la démonstration et enregistrer la vidéo avec sa narration.
+
+Publication étape 11 : commit e4e943d, run GitHub n° 11 (49194495030) réussi sur les trois jobs qualité, Evidently et déploiement de test. Preuve locale reports/livrables/github_execution.json conservée après le commit validé pour la prochaine synchronisation. Le dépôt public contient les versions finales Word/PDF et les guides. Prochaine action : télécharger le .pptx du lecteur puis répéter la soutenance et enregistrer la vidéo.
+
+## Correction des livrables demandée par l'auteur
+
+Rapport corrigé : livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah_corrige.docx et PDF associé, 16 pages contre 24 auparavant. Version séparée car le fichier initial était verrouillé dans Word. Suppression de 21 sauts de page entre chapitres et de 33 paragraphes vides ; espacements et figures ajustés, introductions placées avant captures, sommaire actualisé. Les 22 chapitres, douze images, tableaux et paragraphes de fond sont conservés. Chaque page finale est inspectée, audit d'accessibilité sans constat. Les anciens fichiers sont historiques ; remettre la version _corrige.
+
+Présentation existante : même Page et artifactRef, 15 diapositives. Repères visibles de 18 secondes par diapositive, cible 4 min 30, marge 30 secondes avant cinq minutes. Texte oral de 490 mots dans les notes, suivi des détails pour les questions. Copie lisible dans livrables/Texte_oral_4_min_30.md. La durée doit être vérifiée en répétition, ce n'est pas un enregistrement mesuré. Télécharger le .pptx depuis le lecteur. Les 15 diapositives corrigées ont été rendues et inspectées.
+
+Le code source est confirmé dans le dépôt GitHub public oussamabenabdallah89/cyber-iot-mlops. La vidéo de trois minutes n'a pas encore été réalisée. Aucun entraînement ni nouveau test final pour cette correction.

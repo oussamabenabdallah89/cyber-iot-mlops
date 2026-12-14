@@ -24,7 +24,7 @@ Présentation sauvegardée dans l’espace associé à cette conversation, intit
 
 ## Livrable 2 Rapport technique
 
-Le dossier contient un rapport Word modifiable et son PDF de consultation. Les 24 pages comportent page de garde, sommaire, 22 chapitres, figures, tableaux, captures, références et instructions d’exécution. Les chapitres couvrent la structure recommandée du TP, dont analyse exploratoire, choix techniques, erreurs, limites, installation et exploitation.
+Le dossier contient un rapport Word modifiable et son PDF de consultation. Les 16 pages comportent page de garde, sommaire, 22 chapitres, figures, tableaux, captures, références et instructions d’exécution. Les chapitres couvrent la structure recommandée du TP, dont analyse exploratoire, choix techniques, erreurs, limites, installation et exploitation.
 
 Les chiffres de validation, du test historique, de rejeu, de simulation et de vérification HTTP sont distingués. Le rapport ne revendique pas de supériorité en production du candidat refusé et décrit l’incident de signature conservé avec son retour automatique.
 
@@ -59,3 +59,9 @@ Les environnements Python, données brutes, partitions, modèles binaires, bases
 Le guide `Guide_demonstration.md` fournit les adresses, commandes, résultats attendus, nouvelles entrées, tests et scénario vidéo de trois minutes. Les composants ont été exécutés et leurs preuves sont conservées dans reports/. La démonstration doit être répétée sur l’ordinateur de présentation avant la séance.
 
 La vidéo de trois minutes doit encore être enregistrée avec la narration et la maîtrise du projet par l’auteur. Le guide n’est pas présenté comme une vidéo déjà réalisée. Vérifier l’accès de l’enseignant au dépôt et déposer l’export `.pptx`, le rapport Word/PDF et la vidéo selon les modalités de remise.
+
+## Corrections de mise en page et durée orale
+
+Le rapport corrigé compte 16 pages et conserve les 22 chapitres, les douze figures et tous les tableaux. Les sauts de page entre chapitres et les paragraphes vides inutiles sont supprimés. Le sommaire est actualisé. Chaque page finale est inspectée après export Word.
+
+La présentation conserve les quinze diapositives demandées par le TP. Le texte oral de 490 mots et les repères visibles visent 4 min 30, avec 30 secondes de marge. La durée réelle dépend du débit et doit être vérifiée en répétition.

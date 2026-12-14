@@ -152,7 +152,7 @@ Le premier essai a aussi démontré un retour automatique après une incompatibi
 
 ## Livrables et préparation de la soutenance
 
-Le [rapport Word de 24 pages](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah.docx) et sa [version PDF](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah.pdf) expliquent la solution, ses résultats et ses limites. Ils comportent les captures réelles de l'application et des outils.
+Le [rapport Word de 16 pages](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah_corrige.docx) et sa [version PDF](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah_corrige.pdf) expliquent la solution, ses résultats et ses limites. Ils comportent les captures réelles de l'application et des outils.
 
 Le [guide de démonstration](livrables/Guide_demonstration.md) fournit les commandes, les résultats attendus et un déroulé vidéo de trois minutes. Le [contrôle des livrables](livrables/Controle_des_livrables.md) relie chaque exigence aux preuves et composants du dépôt.
 

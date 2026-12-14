@@ -131,3 +131,7 @@
 **Vérification.** Inspection visuelle des 24 pages et 15 diapositives ; sommaire Word actualisé, audit d'accessibilité sans constat, graphiques comparés aux JSON de référence. Les 28 captures et deux figures ont un manifeste d'empreintes actualisé. Aucun nouveau réglage de modèle ni réemploi du test final.
 
 **Suite.** Exporter la présentation en .pptx depuis le lecteur, relire et répéter la démonstration, puis enregistrer la vidéo de trois minutes avec la narration de l'auteur. Les guides ne constituent pas une vidéo déjà réalisée.
+
+## Correction de la mise en page et de la durée orale
+
+Rapport corrigé : 16 pages, contenu préservé, 21 sauts de page et 33 paragraphes vides supprimés, figures proportionnées, sommaire actualisé. Toutes les pages sont inspectées et l'audit d'accessibilité ne signale aucun constat. Présentation : quinze diapositives, repères de 18 secondes, texte oral de 490 mots, cible de 4 min 30 à vérifier en répétition. Code source confirmé dans le dépôt GitHub public. Aucun nouveau calcul de performance du modèle.
