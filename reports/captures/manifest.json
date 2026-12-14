@@ -130,6 +130,56 @@
     "file_modified_utc": "2026-12-13T23:30:28.317398+00:00"
   },
   {
+    "file": "reports/captures/14_github_push_reussite.jpg",
+    "kind": "capture réelle de GitHub",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "cd4cd09af8af0fd6c87c87be2ff1f1b884a25f62c01055accd27035235f59b35",
+    "file_modified_utc": "2026-12-13T23:34:48.379194+00:00"
+  },
+  {
+    "file": "reports/captures/15_grafana_supervision.jpg",
+    "kind": "capture réelle de Grafana",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "ea06b90334fde80464e38a7f0db3faffb68dbfd25631a86818ab94456c4b74a7",
+    "file_modified_utc": "2026-12-13T23:51:52.618126+00:00"
+  },
+  {
+    "file": "reports/captures/16_grafana_indicateurs_modele.jpg",
+    "kind": "capture réelle de Grafana",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "6dee136aa547484fcbe1d8934a3451748513ae72fb3523ebc831b32c77377d4b",
+    "file_modified_utc": "2026-12-13T23:55:32.816550+00:00"
+  },
+  {
+    "file": "reports/captures/17_grafana_logs_correles.jpg",
+    "kind": "capture réelle de Grafana",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "0e1dfbc14b1c1f487c2edb3b8fcbc3c6072f148e8d60e006a6ec8863c817fc54",
+    "file_modified_utc": "2026-12-13T23:55:47.658988+00:00"
+  },
+  {
+    "file": "reports/captures/18_prometheus_collecte_api.jpg",
+    "kind": "capture réelle de Prometheus",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "1cf6d735155951d9cc2bc3b28ecf4d6cfeab8debdfeba89297b1d3d9e7e41a6a",
+    "file_modified_utc": "2026-12-13T23:56:46.161953+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

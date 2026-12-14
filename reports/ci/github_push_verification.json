@@ -1,0 +1,144 @@
+{
+  "verified_at_utc": "2026-12-13T23:35:16.497Z",
+  "commit": "e86fe83c30434fa14914ee675108704161b018ab",
+  "run": {
+    "id": 49179285709,
+    "name": "Tests, couverture et image Linux",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 5,
+    "jobs_url": "https://api.github.com/repos/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49179285709/jobs",
+    "logs_url": "https://api.github.com/repos/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49179285709/logs",
+    "workflow_id": 452785472
+  },
+  "jobs": [
+    {
+      "id": 151288157960,
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49179285709,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Construire la cible de tests sans modèle ni données locales",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Ruff, tests sans saut et couverture minimale de 80 %",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Résumé de qualité",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Conserver les résultats mesurés",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 151288440865,
+      "name": "Déployer et vérifier le vrai modèle en environnement de test",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49179285709,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Restaurer la version du modèle et vérifier les empreintes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Construire et démarrer le service de test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Vérifier 20 références HTTP, la version et le refus 422",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Conserver les journaux",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Conserver la preuve de déploiement de test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Arrêter l’environnement éphémère",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ]
+}

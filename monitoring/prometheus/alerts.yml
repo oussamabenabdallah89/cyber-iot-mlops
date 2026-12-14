@@ -1,0 +1,31 @@
+groups:
+  - name: cyber-iot
+    rules:
+      - alert: CyberIoTAPIUnavailable
+        expr: up{job="cyber-iot-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "La collecte de l’API Cyber-IoT est indisponible depuis une minute"
+      - alert: CyberIoTModelNotReady
+        expr: cyber_iot_model_ready{job="cyber-iot-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Le processus répond mais le modèle ne peut pas servir de prédiction"
+      - alert: CyberIoTServerErrors
+        expr: sum(increase(cyber_iot_http_requests_total{route="/predict",status=~"5.."}[5m])) > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Une erreur serveur de prédiction a été observée sur cinq minutes"
+      - alert: CyberIoTHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(cyber_iot_http_request_duration_seconds_bucket{route="/predict"}[5m]))) > 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "La latence p95 de prédiction dépasse une seconde"

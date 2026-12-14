@@ -1,4 +1,4 @@
-# Point de reprise : publication et CI/CD
+# Point de reprise : observabilité locale
 
 Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : détection de connexions suspectes dans un réseau IoT. Sujet validé par l'enseignant.
 
@@ -10,12 +10,12 @@ Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : dé
 - MLflow : quatre runs historiques importés, version 1 de `cyber-iot-detector`, alias `candidate`.
 - API FastAPI : validation stricte de 81 variables, version précise, empreinte et logs JSON.
 - Docker : image construite, conteneur healthy, port local 8001, modèle exporté autonome.
-- 32 tests réussis sous Windows et sous Linux ; 20 références de train reproduites via HTTP dans Docker, entrée invalide rejetée en 422.
-- Treize captures réelles et deux figures, avec légendes et manifeste.
+- 45 tests réussis sous Linux ; couverture combinée de 89,96 %. Les prédictions de référence restent conformes avec le modèle version 1.
+- Dix-huit captures réelles et deux figures, avec légendes et manifeste.
 
 ## Reprise pratique
 
-Le service Docker a été laissé en fonctionnement. Vérifier avec `docker compose ps` depuis le dossier du projet. Documentation : http://127.0.0.1:8001/docs.
+Les cinq services API, Prometheus, Grafana, Loki et Alloy ont été laissés en fonctionnement. Vérifier avec `docker compose ps` depuis le dossier du projet. Documentation : http://127.0.0.1:8001/docs.
 
 Pour relancer et vérifier si nécessaire :
 
@@ -33,20 +33,24 @@ Les serveurs natifs MLflow et API s'étaient arrêtés avec le redémarrage ; il
 
 MLflow : http://127.0.0.1:5055. API native : http://127.0.0.1:8000/docs.
 
-## Couverture et publication
+## Observabilité disponible
 
-La chaîne CI locale réussit depuis une copie propre : 40 tests, zéro saut, Ruff et 89,22 % de couverture combinée du paquet applicatif et de l'ingestion. Le déploiement de test sur 8002 reproduit les 20 références et refuse une entrée invalide ; l'environnement éphémère est supprimé ensuite.
+Grafana : http://127.0.0.1:3000/d/cyber-iot. Compte admin ; mot de passe dans `runtime/grafana_admin_password.txt`, exclu de Git. Prometheus : http://127.0.0.1:9090/targets et /alerts. API : port 8001, métriques sur /metrics.
 
-L'étudiante a autorisé la création et la publication d'un dépôt public : https://github.com/oussamabenabdallah89/cyber-iot-mlops. Le code est publié depuis la copie Git indépendante `output/github-repository` ; le dossier principal reste le dossier de travail. Utiliser `scripts/sync_publication.py` pour recopier les fichiers autorisés avant un commit. Ne jamais publier le dépôt parent ni les environnements, données et bases locales.
+Lancement : `scripts/start_monitoring.ps1`. Vérification : `.venv-mlflow/Scripts/python.exe scripts/check_monitoring.py`. La vérification rejoue des références de train et ajoute du trafic réel à la démonstration. Elle ne réentraîne pas et ne réévalue pas le test final.
 
-La release model-v1 est publiée. Archive locale : `output/model-v1.zip`, SHA-256 `121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb`. Les variables GitHub de l'asset et de son empreinte sont configurées. L'asset id est 876874066.
+Preuve de cette étape : `reports/monitoring/verification.json`. 120 prédictions vérifiées (84 normales, 36 suspectes), six refus 422, métriques Prometheus, sources/panneaux Grafana et logs corrélés dans Loki. Quatre règles sont chargées et Promtool valide leur configuration ainsi que le délai d'une alerte sur séries de test. Les compteurs peuvent évoluer après les captures. La pile complète est vérifiée localement ; la CI teste l'API et valide les règles, sans lancer tout le monitoring.
 
-Exécution distante suivie : https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49178686466. Les deux jobs qualité et déploiement de test sont réussis. Les artefacts téléchargés confirment les 40 tests, la couverture et les 20 références HTTP conformes. Voir `reports/ci/github_execution.json` et le bilan CI pour le dernier état.
+Les images de supervision sont verrouillées par digest. Les configurations se trouvent dans `monitoring/` et `compose.monitoring.yml`. Le secret Grafana et ses volumes doivent être conservés ensemble ; ne pas les publier.
+
+## Publication et provenance
+
+Dépôt public autorisé : https://github.com/oussamabenabdallah89/cyber-iot-mlops. La copie Git indépendante est dans `output/github-repository` ; le dossier principal reste le dossier de travail. Utiliser `scripts/sync_publication.py` avant un commit pour recopier uniquement les fichiers autorisés. Ne pas publier le dépôt parent, les environnements, données et bases locales.
+
+La release model-v1 reste inchangée : archive `output/model-v1.zip`, SHA-256 `121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb`, asset GitHub 876874066. Le binaire du modèle conserve son empreinte d'origine. La CI précédente (run 5) a réussi ; la mise à jour de l'observabilité doit être publiée et son nouveau run vérifié.
 
 ## Prochaine étape
 
-Vérifier le dernier push automatique si nécessaire, puis intégrer l'observabilité : métriques techniques/ML, Prometheus, Grafana et logs centralisés. La dérive, le réentraînement et le rollback suivront.
+Simulation et détection de dérive des entrées, avec une référence de train et des données de comparaison clairement documentées. Puis réentraînement, rollback et finalisation des livrables. Ne pas utiliser le test final pour régler ces choix.
 
-Consulter [le bilan Docker](reports/docker/etape_docker.md), [les preuves structurées](reports/docker/deployment_evidence.json), [le journal](reports/journal_avancement.md) et [les captures et légendes](reports/captures/README.md).
-
-Continuer à expliquer chaque étape et enregistrer les captures réelles. Ne pas réentraîner ni réévaluer le test final pour une simple reprise. L'archive créée avant le redémarrage reste une sauvegarde historique ; elle précède cette validation Docker. Les nouveaux résultats sont enregistrés dans le dossier de travail.
+Consulter [le bilan d'observabilité](reports/monitoring/etape_monitoring.md), [le journal](reports/journal_avancement.md) et [les captures](reports/captures/README.md). Continuer à expliquer chaque étape et enregistrer les captures réelles.

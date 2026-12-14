@@ -17,6 +17,8 @@ for folder in ["captures", "figures"]:
         if folder == "captures":
             kind = ("capture réelle de Docker Desktop" if path.name == "08_docker_conteneur.png"
                     else "capture réelle de Coverage.py" if "couverture" in path.name
+                    else "capture réelle de Grafana" if "grafana" in path.name
+                    else "capture réelle de Prometheus" if "prometheus" in path.name
                     else "capture réelle de GitHub" if "github" in path.name
                     else "capture réelle de MLflow" if "mlflow" in path.name
                     else "capture réelle de Swagger UI et de notre API")

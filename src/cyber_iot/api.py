@@ -18,8 +18,11 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, create_model
+
+from cyber_iot.monitoring import ServiceMetrics
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "configs/serving.json").read_text(encoding="utf-8"))
@@ -127,10 +130,12 @@ def create_app(loader: Callable[[], Detector] = load_registry_model):
             app.state.detector = loader()
             detector = app.state.detector
             event("model_loaded", model_name=detector.name, model_version=detector.version)
+            app.state.metrics.loaded(detector)
         except Exception as exc:
             # Le diagnostic technique est local ; aucun chemin ou détail interne dans HTTP.
             event("model_load_failed", level=logging.ERROR, error_type=type(exc).__name__)
         yield
+        app.state.metrics.ready.set(0)
         event("service_stopped")
 
     app = FastAPI(
@@ -138,6 +143,7 @@ def create_app(loader: Callable[[], Detector] = load_registry_model):
         description="Détecteur expérimental de connexions suspectes. Le score d'attaque n'est pas une probabilité calibrée. Les 81 mesures décrivent un flux réseau ; aucune capture réseau en direct n'est effectuée.",
         lifespan=lifespan,
     )
+    app.state.metrics = ServiceMetrics()
 
     @app.middleware("http")
     async def trace_request(request: Request, call_next):
@@ -149,7 +155,11 @@ def create_app(loader: Callable[[], Detector] = load_registry_model):
             event("request_failed", level=logging.ERROR, request_id=request.state.request_id, error_type=type(exc).__name__)
             response = JSONResponse(status_code=500, content={"detail": "Erreur interne du service", "request_id": request.state.request_id})
         response.headers["X-Request-ID"] = request.state.request_id
-        event("http_request", request_id=request.state.request_id, method=request.method, path=request.url.path, status=response.status_code, duration_ms=round((time.perf_counter() - started) * 1000, 3))
+        duration = time.perf_counter() - started
+        route = getattr(request.scope.get("route"), "path", "__unmatched__")
+        app.state.metrics.request(request.method, route, response.status_code, duration)
+        if route != "/metrics":
+            event("http_request", request_id=request.state.request_id, method=request.method, path=route, status=response.status_code, duration_ms=round(duration * 1000, 3))
         return response
 
     @app.exception_handler(RequestValidationError)
@@ -167,6 +177,10 @@ def create_app(loader: Callable[[], Detector] = load_registry_model):
     @app.get("/health", summary="Vérifier que le service répond", tags=["État"])
     def health():
         return {"status": "alive"}
+
+    @app.get("/metrics", include_in_schema=False)
+    def metrics():
+        return Response(content=app.state.metrics.render(), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
     @app.get("/ready", summary="Vérifier que le modèle est chargé", tags=["État"])
     def ready(request: Request):
@@ -201,6 +215,7 @@ def create_app(loader: Callable[[], Detector] = load_registry_model):
             event("prediction_failed", level=logging.ERROR, request_id=request.state.request_id, model_version=detector.version, error_type=type(exc).__name__)
             raise HTTPException(status_code=500, detail="La prédiction a échoué") from exc
         event("prediction", request_id=request.state.request_id, model_version=detector.version, prediction=prediction, attack_score=score)
+        app.state.metrics.prediction(score, "suspect" if prediction else "normal", payload.features.model_dump(by_alias=True))
         return PredictionResponse(request_id=request.state.request_id, model_name=detector.name, model_version=detector.version, decision_threshold=detector.threshold, attack_score=score, prediction=prediction, label="suspect" if prediction else "normal")
 
     return app

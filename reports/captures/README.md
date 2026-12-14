@@ -128,9 +128,48 @@ Légende proposée : « Exécution réelle GitHub Actions n° 3 : le job qualit�
 
 Section du rapport : automatisation CI/CD. Cette exécution est un déclenchement manuel sur main ; le workflow est aussi configuré pour les push et pull requests. L'avertissement de version Node.js visible dans cette première exécution a motivé le passage de upload-artifact v5 à v6. Le service sur le runner est temporaire, et ne constitue pas un hébergement permanent.
 
+## Capture 14 - Déclenchement automatique après push
+
+![Pipeline réussi après un push sur main](14_github_push_reussite.jpg)
+
+Légende proposée : « Le push e86fe83 sur main déclenche automatiquement le workflow n° 5 : qualité, construction et déploiement temporaire du modèle réussissent. »
+
+Section du rapport : démonstration de CI/CD. Le statut global Success et les deux jobs du graphe sont confirmés par l'API GitHub dans `reports/ci/github_push_verification.json`. La capture est conservée localement après le dernier commit pour éviter de déclencher une nouvelle exécution en publiant sa propre preuve.
+
+## Capture 15 - Supervision technique dans Grafana
+
+![Disponibilité, prédictions, latence, mémoire et CPU](15_grafana_supervision.jpg)
+
+Légende proposée : « Tableau de bord alimenté par Prometheus : collecte active, modèle prêt, 120 prédictions servies, décisions suspectes, latence et ressources du processus API. Le rejeu de démonstration distingue les réponses 200 et 422. »
+
+Section du rapport : monitoring technique et applicatif. Les 30 % désignent la part des décisions suspectes, sans mesure de précision opérationnelle. Les valeurs de latence et de mémoire sont celles du moment de la capture, pas un objectif garanti.
+
+## Capture 16 - Indicateurs du modèle et des entrées
+
+![Décisions, scores non calibrés, protocoles et version servie](16_grafana_indicateurs_modele.jpg)
+
+Légende proposée : « Décisions cumulées, distribution des scores et des protocoles du rejeu public. Le service identifie le modèle cyber-iot-detector version 1 et présente des mesures agrégées des flux. »
+
+Section du rapport : monitoring ML. Aucun label réel récent n'est disponible pour calculer une précision en production. Les variations de ces graphiques ne suffisent pas à conclure à une dérive.
+
+## Capture 17 - Journaux centralisés et corrélés
+
+![Recherche du même identifiant dans les logs de prédiction et HTTP](17_grafana_logs_correles.jpg)
+
+Légende proposée : « Le filtre d'identifiant retrouve dans Loki les événements prediction et http_request d'une même requête. Les logs JSON sont transmis depuis le volume de l'API par Grafana Alloy. »
+
+Section du rapport : journalisation et observabilité. L'identifiant est conservé dans le contenu des logs et n'est pas utilisé comme label Prometheus ou Loki. Aucun corps de requête ni vecteur brut des 81 variables n'est journalisé.
+
+## Capture 18 - Collecte Prometheus opérationnelle
+
+![Cible API UP dans Prometheus](18_prometheus_collecte_api.jpg)
+
+Légende proposée : « Prometheus collecte /metrics à l'adresse interne api:8000. La cible cyber-iot-api est UP ; le moment et la durée du dernier scrape sont visibles. »
+
+Section du rapport : validation de la chaîne de surveillance.
+
 ## Visuels à ajouter pendant les prochaines étapes
 
-- Observabilité : tableaux de bord, métriques et logs réels.
 - Dérive : scénario, rapport de détection et mesures correctives.
 
 Ces éléments ne sont pas encore capturés ; ils seront ajoutés après réalisation et vérification des composants correspondants.

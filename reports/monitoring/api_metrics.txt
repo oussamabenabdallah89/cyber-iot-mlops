@@ -1,0 +1,138 @@
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 2.333380608e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 2.9356032e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79720571384e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 12.93
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 11.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP cyber_iot_model_ready Modèle chargé et prêt
+# TYPE cyber_iot_model_ready gauge
+cyber_iot_model_ready 1.0
+# HELP cyber_iot_model_info Version du modèle servi
+# TYPE cyber_iot_model_info gauge
+cyber_iot_model_info{name="cyber-iot-detector",origin="mlflow_registry_export",version="1"} 1.0
+# HELP cyber_iot_decision_threshold Seuil choisi sur validation
+# TYPE cyber_iot_decision_threshold gauge
+cyber_iot_decision_threshold 0.46004213097780233
+# HELP cyber_iot_http_requests_total Requêtes HTTP hors scrape
+# TYPE cyber_iot_http_requests_total counter
+cyber_iot_http_requests_total{method="GET",route="/ready",status="200"} 10.0
+cyber_iot_http_requests_total{method="POST",route="/predict",status="200"} 120.0
+cyber_iot_http_requests_total{method="POST",route="/predict",status="422"} 6.0
+# HELP cyber_iot_http_requests_created Requêtes HTTP hors scrape
+# TYPE cyber_iot_http_requests_created gauge
+cyber_iot_http_requests_created{method="GET",route="/ready",status="200"} 1.7972057222078557e+09
+cyber_iot_http_requests_created{method="POST",route="/predict",status="200"} 1.7972057639949358e+09
+cyber_iot_http_requests_created{method="POST",route="/predict",status="422"} 1.79720577101276e+09
+# HELP cyber_iot_http_request_duration_seconds Durée de traitement HTTP
+# TYPE cyber_iot_http_request_duration_seconds histogram
+cyber_iot_http_request_duration_seconds_bucket{le="0.005",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.01",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.025",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.05",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.1",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.25",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.5",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="1.0",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="2.5",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="5.0",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_bucket{le="+Inf",route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_count{route="/ready"} 10.0
+cyber_iot_http_request_duration_seconds_sum{route="/ready"} 0.007104351999259961
+cyber_iot_http_request_duration_seconds_bucket{le="0.005",route="/predict"} 5.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.01",route="/predict"} 6.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.025",route="/predict"} 6.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.05",route="/predict"} 35.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.1",route="/predict"} 123.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.25",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_bucket{le="0.5",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_bucket{le="1.0",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_bucket{le="2.5",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_bucket{le="5.0",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_bucket{le="+Inf",route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_count{route="/predict"} 126.0
+cyber_iot_http_request_duration_seconds_sum{route="/predict"} 6.9423600970053485
+# HELP cyber_iot_http_request_duration_seconds_created Durée de traitement HTTP
+# TYPE cyber_iot_http_request_duration_seconds_created gauge
+cyber_iot_http_request_duration_seconds_created{route="/ready"} 1.7972057222078767e+09
+cyber_iot_http_request_duration_seconds_created{route="/predict"} 1.7972057639949532e+09
+# HELP cyber_iot_predictions_total Décisions servies avec succès
+# TYPE cyber_iot_predictions_total counter
+cyber_iot_predictions_total{label="normal"} 84.0
+cyber_iot_predictions_total{label="suspect"} 36.0
+# HELP cyber_iot_predictions_created Décisions servies avec succès
+# TYPE cyber_iot_predictions_created gauge
+cyber_iot_predictions_created{label="normal"} 1.7972057153708253e+09
+cyber_iot_predictions_created{label="suspect"} 1.7972057153708339e+09
+# HELP cyber_iot_attack_score Distribution du score non calibré
+# TYPE cyber_iot_attack_score histogram
+cyber_iot_attack_score_bucket{le="0.0"} 72.0
+cyber_iot_attack_score_bucket{le="0.1"} 78.0
+cyber_iot_attack_score_bucket{le="0.2"} 78.0
+cyber_iot_attack_score_bucket{le="0.3"} 78.0
+cyber_iot_attack_score_bucket{le="0.4"} 84.0
+cyber_iot_attack_score_bucket{le="0.46"} 84.0
+cyber_iot_attack_score_bucket{le="0.5"} 84.0
+cyber_iot_attack_score_bucket{le="0.6"} 84.0
+cyber_iot_attack_score_bucket{le="0.7"} 84.0
+cyber_iot_attack_score_bucket{le="0.8"} 84.0
+cyber_iot_attack_score_bucket{le="0.9"} 84.0
+cyber_iot_attack_score_bucket{le="1.0"} 120.0
+cyber_iot_attack_score_bucket{le="+Inf"} 120.0
+cyber_iot_attack_score_count 120.0
+cyber_iot_attack_score_sum 37.81794286699559
+# HELP cyber_iot_attack_score_created Distribution du score non calibré
+# TYPE cyber_iot_attack_score_created gauge
+cyber_iot_attack_score_created 1.7972057153708405e+09
+# HELP cyber_iot_flow_duration_seconds Durée des flux analysés
+# TYPE cyber_iot_flow_duration_seconds histogram
+cyber_iot_flow_duration_seconds_bucket{le="0.0"} 0.0
+cyber_iot_flow_duration_seconds_bucket{le="0.01"} 6.0
+cyber_iot_flow_duration_seconds_bucket{le="0.1"} 36.0
+cyber_iot_flow_duration_seconds_bucket{le="1.0"} 72.0
+cyber_iot_flow_duration_seconds_bucket{le="10.0"} 84.0
+cyber_iot_flow_duration_seconds_bucket{le="60.0"} 108.0
+cyber_iot_flow_duration_seconds_bucket{le="300.0"} 120.0
+cyber_iot_flow_duration_seconds_bucket{le="3600.0"} 120.0
+cyber_iot_flow_duration_seconds_bucket{le="+Inf"} 120.0
+cyber_iot_flow_duration_seconds_count 120.0
+cyber_iot_flow_duration_seconds_sum 1573.026725999999
+# HELP cyber_iot_flow_duration_seconds_created Durée des flux analysés
+# TYPE cyber_iot_flow_duration_seconds_created gauge
+cyber_iot_flow_duration_seconds_created 1.7972057153708735e+09
+# HELP cyber_iot_flow_payload_bytes Octets de payload des flux analysés
+# TYPE cyber_iot_flow_payload_bytes histogram
+cyber_iot_flow_payload_bytes_bucket{le="0.0"} 0.0
+cyber_iot_flow_payload_bytes_bucket{le="100.0"} 6.0
+cyber_iot_flow_payload_bytes_bucket{le="1000.0"} 102.0
+cyber_iot_flow_payload_bytes_bucket{le="10000.0"} 120.0
+cyber_iot_flow_payload_bytes_bucket{le="100000.0"} 120.0
+cyber_iot_flow_payload_bytes_bucket{le="1e+06"} 120.0
+cyber_iot_flow_payload_bytes_bucket{le="1e+07"} 120.0
+cyber_iot_flow_payload_bytes_bucket{le="+Inf"} 120.0
+cyber_iot_flow_payload_bytes_count 120.0
+cyber_iot_flow_payload_bytes_sum 153240.0
+# HELP cyber_iot_flow_payload_bytes_created Octets de payload des flux analysés
+# TYPE cyber_iot_flow_payload_bytes_created gauge
+cyber_iot_flow_payload_bytes_created 1.7972057153708916e+09
+# HELP cyber_iot_input_protocol_total Protocoles des flux analysés
+# TYPE cyber_iot_input_protocol_total counter
+cyber_iot_input_protocol_total{protocol="tcp"} 60.0
+cyber_iot_input_protocol_total{protocol="udp"} 54.0
+cyber_iot_input_protocol_total{protocol="icmp"} 6.0
+# HELP cyber_iot_input_protocol_created Protocoles des flux analysés
+# TYPE cyber_iot_input_protocol_created gauge
+cyber_iot_input_protocol_created{protocol="tcp"} 1.7972057639944136e+09
+cyber_iot_input_protocol_created{protocol="udp"} 1.797205764329018e+09
+cyber_iot_input_protocol_created{protocol="icmp"} 1.7972057688473217e+09

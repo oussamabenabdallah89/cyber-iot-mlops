@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "promtool",
+      "check",
+      "config",
+      "/etc/prometheus/prometheus.yml"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "promtool",
+      "test",
+      "rules",
+      "rules_test.yml"
+    ],
+    "exit_code": 0
+  }
+]

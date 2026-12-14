@@ -26,6 +26,10 @@ jobs:
         run: |
           mkdir -p reports/ci
           docker run --rm -v "$PWD/reports/ci:/app/reports/ci" cyber-iot-checks:${{ github.sha }}
+      - name: Valider Prometheus et les règles d’alerte
+        run: |
+          docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c check config /etc/prometheus/prometheus.yml
+          docker run --rm --entrypoint /bin/promtool --workdir /etc/prometheus -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c test rules rules_test.yml
       - name: Résumé de qualité
         if: always()
         run: |

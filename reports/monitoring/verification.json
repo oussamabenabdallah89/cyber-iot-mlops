@@ -1,0 +1,141 @@
+{
+  "verified_at_utc": "2026-12-13T23:49:07.588937+00:00",
+  "success": true,
+  "reference_source": "20 exemples de train, rejoués ; aucune évaluation du test final",
+  "cycles": 6,
+  "successful_predictions": 120,
+  "decisions": {
+    "suspect": 36,
+    "normal": 84
+  },
+  "invalid_requests_422": 6,
+  "prediction_counter_before": 0.0,
+  "prediction_counter_after": 120.0,
+  "grafana_version": "13.4.0",
+  "dashboard_uid": "cyber-iot",
+  "dashboard_panels": 16,
+  "prometheus_panel_queries_checked": 14,
+  "datasource_health": {
+    "prometheus": {
+      "details": {
+        "application": "Prometheus",
+        "features": {
+          "rulerApiEnabled": false
+        }
+      },
+      "message": "Successfully queried the Prometheus API.",
+      "status": "OK"
+    },
+    "loki": {
+      "message": "Data source successfully connected.",
+      "status": "OK"
+    }
+  },
+  "prometheus_checks": {
+    "up{job=\"cyber-iot-api\"}": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "api:8000",
+          "job": "cyber-iot-api"
+        },
+        "value": [
+          1797205811.303,
+          "1"
+        ]
+      }
+    ],
+    "cyber_iot_model_ready{job=\"cyber-iot-api\"}": [
+      {
+        "metric": {
+          "__name__": "cyber_iot_model_ready",
+          "instance": "api:8000",
+          "job": "cyber-iot-api"
+        },
+        "value": [
+          1797205811.305,
+          "1"
+        ]
+      }
+    ],
+    "process_resident_memory_bytes{job=\"cyber-iot-api\"}": [
+      {
+        "metric": {
+          "__name__": "process_resident_memory_bytes",
+          "instance": "api:8000",
+          "job": "cyber-iot-api"
+        },
+        "value": [
+          1797205811.307,
+          "293560320"
+        ]
+      }
+    ],
+    "process_cpu_seconds_total{job=\"cyber-iot-api\"}": [
+      {
+        "metric": {
+          "__name__": "process_cpu_seconds_total",
+          "instance": "api:8000",
+          "job": "cyber-iot-api"
+        },
+        "value": [
+          1797205811.31,
+          "12.91"
+        ]
+      }
+    ],
+    "sum(cyber_iot_http_requests_total{route=\"/predict\",status=\"422\"})": [
+      {
+        "metric": {},
+        "value": [
+          1797205811.312,
+          "6"
+        ]
+      }
+    ]
+  },
+  "correlation_request_id": "2a97f66bddf441d28381a9fdcbb937bc",
+  "correlated_logs": [
+    {
+      "timestamp_utc": "2026-12-13T23:49:23.994979+00:00",
+      "level": "INFO",
+      "component": "api",
+      "event": "http_request",
+      "request_id": "2a97f66bddf441d28381a9fdcbb937bc",
+      "method": "POST",
+      "path": "/predict",
+      "status": 200,
+      "duration_ms": 118.089
+    },
+    {
+      "timestamp_utc": "2026-12-13T23:49:23.994245+00:00",
+      "level": "INFO",
+      "component": "api",
+      "event": "prediction",
+      "request_id": "2a97f66bddf441d28381a9fdcbb937bc",
+      "model_version": "1",
+      "prediction": 1,
+      "attack_score": 1.0
+    }
+  ],
+  "alert_rules": [
+    "CyberIoTAPIUnavailable",
+    "CyberIoTModelNotReady",
+    "CyberIoTServerErrors",
+    "CyberIoTHighLatency"
+  ],
+  "configuration_sha256": {
+    "monitoring/alloy/config.alloy": "f322309c57ac3c3a913b6c692983d61f753866774bef8a15faa4e63209d9814c",
+    "monitoring/grafana/dashboards/cyber-iot.json": "1c769371e1948215d0131339f93f12f106e369739dd1de6bd82f2e57fb33b405",
+    "monitoring/grafana/provisioning/dashboards/provider.yml": "115246d3a8f4d12f4400af626c1e946efc5d6fcc08c84018c89b5624ed9017ad",
+    "monitoring/grafana/provisioning/datasources/sources.yml": "3f4d8dfe850b7d5ba989aae32591f1872ce707b7dfe0b4bbdc5df1866cf33a14",
+    "monitoring/loki/config.yml": "dccc9eb680db6d9294ac39e290b3e62d4f497f4c32aa43dfcf82ad5130d93933",
+    "monitoring/prometheus/alerts.yml": "4b7d8019dbda3493302035e4f5f5bee9ec8484db45f05c5110d139cc8d765142",
+    "monitoring/prometheus/prometheus.yml": "c7d62c3b8ef00d6c50f0556b1eb7e015f8a2993ceebaf5d23f4906c50a6e9299",
+    "monitoring/prometheus/rules_test.yml": "7814df0e116489f0741791a044e5fba67f3bddccbd72181c131308dc8d9d0039",
+    "compose.monitoring.yml": "6b54c5d2b9687c588c49dd92f63027897c781989af2f3fb1f28c5ef4a94df2ad",
+    "src/cyber_iot/api.py": "80e7d86f19f48bf304f9b29fcfc7f7a2ce6ab810839105b0bbcd718d23b46be6",
+    "src/cyber_iot/monitoring.py": "6a09011062e0f678050fcbc9213e8ae9c54e2a18eed8f0a36bb4386c1a2e762a"
+  },
+  "grafana_correlation_filter_provisioned": true
+}

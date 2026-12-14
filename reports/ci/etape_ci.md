@@ -77,3 +77,7 @@ Cette première exécution affichait un avertissement de dépréciation Node.js 
 Les artefacts d'exécution GitHub expirent après 14 jours ; les résumés de preuve sont également enregistrés dans le projet. La release du modèle reste un artefact de livraison séparé.
 
 Prochaine étape après validation distante : métriques techniques et ML, Prometheus/Grafana, centralisation des logs, puis simulation de dérive.
+
+## Vérification du dernier push
+
+Le [run n° 5](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49179285709), déclenché automatiquement par le push e86fe83 sur main, a réussi ses deux jobs. Le workflow utilise désormais upload-artifact v6. La preuve finale est conservée localement dans `github_push_verification.json` et la capture 14 ; le dépôt publié garde les preuves vérifiées de la première exécution complète.

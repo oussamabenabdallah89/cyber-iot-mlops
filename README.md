@@ -14,7 +14,7 @@ Classifier un flux réseau en normal ou suspect, comparer deux modèles, puis d�
 
 La Random Forest retenue détecte 1 258 attaques sur 1 262 et produit 23 fausses alertes sur 2 391 connexions normales du test dédupliqué. Ces résultats expérimentaux ne constituent pas une validation en réseau réel.
 
-MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API FastAPI charge cette version précise et valide les requêtes. Trente-deux tests passent dans l'environnement MLflow/API. L'image Docker est construite et le conteneur est healthy : 32 tests passent aussi sous Linux, 20 prédictions HTTP reproduisent les références et une requête invalide est rejetée en 422. La barrière de qualité compte désormais 40 tests sans saut et 89,22 % de couverture combinée du cœur applicatif et de l'ingestion. Le pipeline GitHub Actions est préparé et sa chaîne est validée localement depuis une copie propre, avec déploiement de test. Une exécution distante GitHub Actions a réussi, avec les deux jobs qualité et déploiement de test. Les tableaux de bord et le suivi automatique de tous les futurs entraînements restent à intégrer.
+MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API charge cette version précise et valide les requêtes. Les contrôles actuels comptent 45 tests sans saut et 89,96 % de couverture combinée sous Linux du cœur applicatif et de l'ingestion. La CI/CD GitHub Actions est démontrée, avec construction et déploiement de test. Prometheus, Grafana, Loki et Alloy assurent maintenant la supervision locale : métriques techniques/ML, dashboard et logs corrélés. La dérive, le réentraînement, le rollback et le suivi automatique de tous les futurs entraînements restent à intégrer.
 
 Consulter [le journal explicatif](reports/journal_avancement.md), [le bilan MLflow](reports/mlflow/etape_mlflow.md), [le bilan API](reports/api/etape_api.md), [le bilan Docker](reports/docker/etape_docker.md) et [les captures et figures du rapport](reports/captures/README.md).
 
@@ -52,6 +52,21 @@ Avec l'environnement MLflow/API et l'archive du modèle disponibles, `python scr
 ```
 
 Le script prépare l'export de la version 1, valide Compose, construit l'image et attend la disponibilité de l'API. Le service est disponible sur http://127.0.0.1:8001/docs. Le lancement a été validé après redémarrage de Docker Desktop. Les identifiants de l'image, les résultats Linux et les preuves HTTP figurent dans le bilan Docker.
+
+## Observabilité locale
+
+Après restauration du modèle depuis la release :
+
+```powershell
+.\scripts\start_monitoring.ps1
+.\.venv-mlflow\Scripts\python.exe scripts/check_monitoring.py
+```
+
+Le premier script démarre les cinq services. Le second nécessite l'environnement MLflow/API complet et ajoute un rejeu de démonstration sur des références de train. Il vérifie les compteurs, les sources Grafana, les requêtes des panneaux et la corrélation des logs dans Loki.
+
+Ouvrir [Grafana](http://127.0.0.1:3000/d/cyber-iot) ou [les cibles Prometheus](http://127.0.0.1:9090/targets). Grafana utilise le compte `admin` et le mot de passe aléatoire du fichier local `runtime/grafana_admin_password.txt`, créé au premier lancement et exclu de Git. Conserver ce fichier avec le volume Grafana ; les journaux, métriques et positions du collecteur disposent de volumes persistants.
+
+Le dashboard présente disponibilité, erreurs, latence, CPU/mémoire du processus, décisions, scores, protocoles et version du modèle. Le filtre d'identifiant permet de retrouver une requête dans les journaux JSON centralisés. Les quatre règles Prometheus sont validées avec Promtool ; aucun envoi externe de notification n'est configuré. Voir [le bilan d'observabilité](reports/monitoring/etape_monitoring.md) et ses limites d'interprétation.
 
 ## API locale
 
@@ -113,9 +128,8 @@ L'audit contrôle les étiquettes, les valeurs manquantes et infinies, les doubl
 
 ## Suite prévue
 
-1. Terminer la publication et vérifier une exécution GitHub Actions distante.
-2. Ajouter centralisation des logs, Prometheus, Grafana et rapport de dérive Evidently.
-3. Démontrer réentraînement, rollback et pipeline complet en une commande.
-4. Finaliser rapport, présentation et vidéo à partir des résultats réels.
+1. Simuler et détecter une dérive des entrées, puis en analyser les conséquences.
+2. Démontrer réentraînement, rollback et pipeline complet en une commande.
+3. Finaliser rapport, présentation et vidéo à partir des résultats réels.
 
 Architecture cible : CSV UCI → ingestion → validation/préparation → entraînement → MLflow → API Docker → métriques/logs et analyse de dérive.

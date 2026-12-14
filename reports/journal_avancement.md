@@ -61,3 +61,17 @@
 **Publication.** L'étudiante a choisi un dépôt public sur son compte. Le dépôt cyber-iot-mlops est créé ; le code et la release model-v1 sont publiés. Une exécution distante réussie confirme les 40 tests, la couverture et le déploiement avec le vrai modèle. Voir [le bilan CI et ses limites](ci/etape_ci.md).
 
 **Suite.** Vérifier le nouveau push sur main après mise à jour de l'action d'archivage, puis passer à l'observabilité : métriques, Prometheus, Grafana et logs centralisés.
+
+**Validation finale de l’étape 6.** Le push e86fe83 sur main déclenche le run GitHub n° 5 ; qualité et déploiement de test réussissent. Capture 14 et preuve structurée enregistrées. Prochaine étape : observabilité.
+
+## Étape 7 - Observabilité locale
+
+**Ce qui a été fait.** Instrumentation Prometheus de FastAPI, registre de métriques propre à chaque application et labels bornés. Déploiement des quatre services Prometheus, Grafana, Loki et Alloy, avec configuration versionnée et images verrouillées par digest. Les métriques et les journaux disposent d'un stockage persistant ; le tableau de bord comporte 16 panneaux et un filtre d'identifiant de requête.
+
+**Pourquoi.** Observer la disponibilité, les erreurs, la latence, les ressources du processus et les décisions du modèle, puis retrouver une requête dans les logs centralisés.
+
+**Résultat.** 45 tests réussis sous Linux, zéro saut, Ruff réussi et 89,96 % de couverture combinée. Un rejeu de 120 prédictions sur les 20 références de train produit 84 décisions normales et 36 suspectes ; six requêtes invalides sont refusées en 422. Les compteurs et les 14 requêtes PromQL des panneaux sont vérifiés. Loki retrouve deux événements d'une même requête. Promtool valide les quatre règles et le délai d'alerte d'indisponibilité sur séries de test, sans interrompre l'API réelle. Quatre captures réelles sont ajoutées ; total : 18 captures et deux figures.
+
+**Interprétation.** Les 30 % de décisions suspectes de la démonstration ne sont ni une précision ni une fréquence réelle d'attaques. Les vraies étiquettes récentes manquent. Les seuils d'alerte sont des choix expérimentaux et aucune notification externe n'est envoyée. Voir [le bilan et les commandes](monitoring/etape_monitoring.md).
+
+**Suite.** Publier la configuration et les preuves, vérifier la CI actualisée, puis passer à la simulation et à la détection de dérive.

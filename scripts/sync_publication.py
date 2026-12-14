@@ -13,9 +13,9 @@ def main():
     files = [path for path in ROOT.iterdir() if path.is_file() and
              (path.name in {"Dockerfile", ".dockerignore", ".coveragerc", ".gitignore", ".env.example"}
               or path.suffix in {".md", ".toml", ".yml"} or path.name.startswith("requirements"))]
-    for name in ["src", "scripts", "tests", "configs", "examples", ".github", "reports"]:
+    for name in ["src", "scripts", "tests", "configs", "examples", ".github", "reports", "monitoring"]:
         files.extend(path for path in (ROOT / name).rglob("*") if path.is_file()
-                     and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml", ".md", ".png", ".jpg", ".txt"}
+                     and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml", ".md", ".png", ".jpg", ".txt", ".alloy"}
                      and not {"__pycache__", "htmlcov"}.intersection(path.parts)
                      and path.name not in {"baseline_coverage.json", "engine_diagnostic.json", "preview_pid.txt"})
     for source in files:

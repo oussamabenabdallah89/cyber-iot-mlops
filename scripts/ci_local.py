@@ -40,11 +40,11 @@ def main():
         if not clean.is_relative_to((ROOT / "output").resolve()):
             raise ValueError("Dossier de test hors du projet")
         roots = ["Dockerfile", ".dockerignore", ".coveragerc", "pyproject.toml", "README.md",
-                 "docker-compose.yml", "requirements-docker-lock.txt", "requirements-dev-lock.txt"]
+                 "docker-compose.yml", "compose.monitoring.yml", "requirements-docker-lock.txt", "requirements-dev-lock.txt"]
         files = [ROOT / name for name in roots]
-        for folder in ["src", "scripts", "tests", "configs", "examples", ".github"]:
+        for folder in ["src", "scripts", "tests", "configs", "examples", ".github", "monitoring"]:
             files.extend(path for path in (ROOT / folder).rglob("*") if path.is_file()
-                         and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml"}
+                         and path.suffix in {".py", ".ps1", ".json", ".yml", ".yaml", ".alloy"}
                          and "__pycache__" not in path.parts)
         files.append(ROOT / "reports/mlflow/reference_predictions.json")
         hashes = {}
@@ -62,6 +62,11 @@ def main():
         checks = json.loads((report / "checks.json").read_text(encoding="utf-8"))
         if not checks["success"]:
             raise RuntimeError("Barrière de qualité non satisfaite")
+        prometheus = "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+        promtool = ["docker", "run", "--rm", "--entrypoint", "/bin/promtool", "--workdir", "/etc/prometheus",
+                    "--mount", f"type=bind,source={clean / 'monitoring/prometheus'},target=/etc/prometheus,readonly", prometheus]
+        run([*promtool, "check", "config", "/etc/prometheus/prometheus.yml"], clean)
+        run([*promtool, "test", "rules", "rules_test.yml"], clean)
         # Démontrer que la barrière rejette un seuil excessif, sans relancer les tests.
         negative = run(["docker", "run", "--rm", "--mount", f"type=bind,source={report},target=/app/reports/ci",
                         "cyber-iot-checks:ci-local", "python", "-m", "coverage", "report", "--fail-under=99"],
