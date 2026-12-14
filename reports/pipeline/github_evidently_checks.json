@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-14T01:22:19.502388+00:00",
+  "success": true,
+  "system": "Linux",
+  "python": "3.12.16",
+  "evidently": "0.7.23",
+  "tests_run": 2,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Intégration Evidently sur données synthétiques, distincte du rapport RT-IoT2022"
+}

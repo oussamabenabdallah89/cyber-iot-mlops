@@ -226,4 +226,10 @@ Légende : « La commande run_pipeline.ps1 crée un run parent et quatre runs en
 
 Légende : « Le run parent conserve les métriques de validation du candidat sélectionné, les liens vers les quatre enfants et le modèle enregistré. Le tag final_test_evaluated=false indique que cette démonstration n'a pas réévalué le test final historique. » Les valeurs affichées concernent la validation, pas un nouveau test indépendant.
 
-Total : vingt-sept captures réelles et deux figures, toutes issues de la solution.
+## Capture 28 - Validation finale GitHub
+
+![Trois jobs réussis](28_github_validation_finale.jpg)
+
+Légende : « Le run GitHub n° 9 du commit b6ad98e réussit les contrôles applicatifs, les tests Evidently et le déploiement de test. Les artefacts vérifiés confirment 61 tests applicatifs, deux tests Evidently et 92,16 % de couverture. » Cette capture constitue une preuve historique ; les publications suivantes créent d'autres runs.
+
+Total : vingt-huit captures réelles et deux figures, toutes issues de la solution.

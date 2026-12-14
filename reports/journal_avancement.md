@@ -121,3 +121,13 @@
 **Vérification.** Trois nouveaux tests sur fixtures couvrent registre réel, échec et protection des résultats. Mesures des sous-processus combinées avec Coverage.py. CI locale propre : 61 tests sans saut, Ruff, 92,16 % de couverture Linux, deux tests Evidently, Promtool, contrôle négatif à 99 % et déploiement de test réussis. Deux captures ajoutées : total 27 captures et deux figures.
 
 **Suite.** Valider la publication et la CI distante, puis préparer le rapport final, le PowerPoint et la vidéo.
+
+**Validation finale de l'étape 10.** Commit publié b6ad98e ; run GitHub n° 9 réussi sur les trois jobs. Les artefacts vérifiés confirment 61 tests applicatifs sans saut, 92,16 % de couverture et deux tests Evidently, ainsi que le déploiement de référence. Les preuves finales sont conservées localement après le commit validé, pour la prochaine synchronisation. Prochaine étape : livrables finaux.
+
+## Étape 11 Rapport présentation et guide de démonstration
+
+**Réalisation.** Rapport Word/PDF de 24 pages au nom d'Oussama Ben Abdallah ; présentation de 15 diapositives ; guide fonctionnel et scénario vidéo de trois minutes ; tableau de correspondance des exigences. Les visuels proviennent des résultats conservés et des applications réelles. La capture 28 montre le run GitHub n° 9 réussi.
+
+**Vérification.** Inspection visuelle des 24 pages et 15 diapositives ; sommaire Word actualisé, audit d'accessibilité sans constat, graphiques comparés aux JSON de référence. Les 28 captures et deux figures ont un manifeste d'empreintes actualisé. Aucun nouveau réglage de modèle ni réemploi du test final.
+
+**Suite.** Exporter la présentation en .pptx depuis le lecteur, relire et répéter la démonstration, puis enregistrer la vidéo de trois minutes avec la narration de l'auteur. Les guides ne constituent pas une vidéo déjà réalisée.

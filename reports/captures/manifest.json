@@ -270,6 +270,16 @@
     "file_modified_utc": "2026-12-14T01:16:51.737260+00:00"
   },
   {
+    "file": "reports/captures/28_github_validation_finale.jpg",
+    "kind": "capture réelle de GitHub",
+    "size_px": [
+      1170,
+      890
+    ],
+    "sha256": "3725e9358a8cafa6eefa9e1716e20edf703e7fd4c34729e810e389db7fb11bd1",
+    "file_modified_utc": "2026-12-14T01:29:28.553213+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

@@ -150,9 +150,12 @@ La politique du candidat et les critères sont fixés dans `configs/retraining.j
 
 Le premier essai a aussi démontré un retour automatique après une incompatibilité de signature MLflow. Les preuves de cet échec sont conservées, la correction est testée et les critères de comparaison sont inchangés. L'alias `candidate` désigne maintenant la version 3, tandis que l'alias de démonstration `demo` est revenu sur 1. Le service charge une version précise et ne suit pas automatiquement un alias. Les conteneurs de test sont arrêtés après vérification ; les modèles et la base MLflow sont conservés localement.
 
-## Suite prévue
+## Livrables et préparation de la soutenance
 
-1. Finaliser le rapport Word/PDF et le PowerPoint à partir des bilans et captures réelles.
-2. Préparer la démonstration, la vidéo de trois minutes et la vérification finale des livrables.
+Le [rapport Word de 24 pages](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah.docx) et sa [version PDF](livrables/Rapport_technique_Cyber_IoT_Oussama_Ben_Abdallah.pdf) expliquent la solution, ses résultats et ses limites. Ils comportent les captures réelles de l'application et des outils.
+
+Le [guide de démonstration](livrables/Guide_demonstration.md) fournit les commandes, les résultats attendus et un déroulé vidéo de trois minutes. Le [contrôle des livrables](livrables/Controle_des_livrables.md) relie chaque exigence aux preuves et composants du dépôt.
+
+La présentation de 15 diapositives est disponible dans le lecteur de présentation de la conversation Codex ; télécharger son export `.pptx` pour la remise. Répéter la démonstration et enregistrer la vidéo avec la narration de l'auteur restent à faire.
 
 Architecture cible : CSV UCI → ingestion → validation/préparation → entraînement → MLflow → API Docker → métriques/logs et analyse de dérive.
