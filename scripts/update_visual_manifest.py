@@ -25,6 +25,7 @@ for folder in ["captures", "figures"]:
                     else "capture réelle de MLflow" if "mlflow" in path.name
                     else "capture réelle de la synthèse de dérive" if "drift_synthese" in path.name
                     else "capture réelle du rapport Evidently" if "evidently" in path.name
+                    else "capture réelle de Swagger UI sur l'API de test du cycle de vie" if "api_test" in path.name
                     else "capture réelle de Swagger UI et de notre API")
         items.append({
             "file": path.relative_to(ROOT).as_posix(), "kind": kind,

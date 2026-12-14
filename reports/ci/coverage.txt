@@ -6,8 +6,9 @@ src/cyber_iot/api.py                172     24     22      4  83.51%   66-73, 77
 src/cyber_iot/artifacts.py           66      6     36      6  88.24%   33, 58, 66, 69, 72, 75
 src/cyber_iot/deployment.py          13      0      4      0 100.00%
 src/cyber_iot/drift.py               63      1     34      1  97.94%   60
+src/cyber_iot/lifecycle.py           29      0     20      0 100.00%
 src/cyber_iot/monitoring.py          36      0      4      0 100.00%
 src/cyber_iot/tracking_model.py      30      1     14      0  97.73%   11
 src/cyber_iot/training.py           194     12     50      4  92.62%   73, 104, 219, 275-282, 286
 ------------------------------------------------------------------------------
-TOTAL                               696     56    198     18  90.83%
+TOTAL                               725     56    218     18  91.30%

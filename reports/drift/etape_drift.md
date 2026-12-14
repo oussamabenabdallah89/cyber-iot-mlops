@@ -65,3 +65,7 @@ Les contrôles unitaires de dérive appartiennent aux 52 tests du cœur applicat
 Captures réelles : [synthèse des trois lots](../captures/19_drift_synthese.jpg) et [rapport Evidently](../captures/20_evidently_simulation.jpg). Les légendes et empreintes figurent dans le dossier des captures.
 
 Références : [méthodes de dérive Evidently](https://docs-old.evidentlyai.com/reference/data-drift-algorithm), [API Report](https://evidentlyai.github.io/evidently/api-reference/main/evidently/core/report.html). Les méthodes effectives de la version installée ont été vérifiées dans ses sources et par les tests. Données : S., B. et Nagapadma, R. (2023), [RT-IoT2022, UCI](https://doi.org/10.24432/C5P338), licence CC BY 4.0.
+
+## Validation distante après publication
+
+Le commit `8ef009a` est publié. Le [run GitHub Actions n° 7](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49185004211) a réussi les trois jobs : qualité, intégration Evidently isolée et déploiement du vrai modèle en environnement de test. Les preuves téléchargées et contrôlées par empreinte confirment 52 tests sans saut, 90,83 % de couverture combinée et les deux tests Evidently supplémentaires. Les preuves finales sont conservées localement après le commit qu'elles valident, pour la prochaine synchronisation. Les rapports de dérive et les deux captures sont déjà publiés.

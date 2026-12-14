@@ -91,3 +91,19 @@
 **Suite.** Vérifier la CI actualisée, puis réaliser réentraînement traçable, évaluation du candidat et rollback.
 
 **Validation locale de l'étape 8.** Copie propre sous Linux : 52 tests, zéro saut, Ruff et 90,83 % de couverture combinée ; deux tests Evidently supplémentaires réussis. Promtool et déploiement de test avec 20 références conformes réussis. L'environnement éphémère est supprimé ; les services de démonstration restent disponibles.
+
+**Validation finale de l'étape 8.** Commit publié 8ef009a ; run GitHub n° 7 réussi sur les trois jobs. Preuves structurées et artefacts vérifiés conservés dans le dossier drift. Le modèle local version 1 répond prêt. Prochaine étape : réentraînement et rollback.
+
+## Étape 9 - Réentraînement et rollback
+
+**Ce qui a été fait.** Politique fixée avant entraînement, train pondéré UDP, suivi MLflow pendant les nouveaux entraînements, comparaison avec la version 1 et enregistrement d'un candidat. Six tests supplémentaires vérifient pondération, signature de service et critères. Deux images Docker distinctes sont construites pour une API de test isolée.
+
+**Résultats.** Le candidat final version 3 réduit les fausses alertes simulées de 44 à 41, mais son FPR de 2,043 % dépasse le budget de 1 %. Il n'est pas promu. La version de référence dépasse elle aussi le budget dans cette simulation. La validation déjà utilisée et ses répétitions ne sont pas des tests indépendants ; le test final reste à l'écart.
+
+**Incident et réaction.** La première version 2 chargeait un contrat MLflow entier incompatible avec les floats de l'API. Le contrôle HTTP a détecté l'erreur et restauré automatiquement la version 1. La signature est corrigée et testée ; le second entraînement conserve la politique et toutes les métriques comparatives. Les preuves de l'échec restent présentes.
+
+**Rollback démontré.** Version 1 → version 3 → version 1 sur le port 8002, avec vingt prédictions et un refus 422 par phase. Au retour, les scores, décisions et métadonnées sont identiques à l'état initial. Les projets de test sont arrêtés après cinq nouvelles captures. Total : 25 captures et deux figures. La pile principale sur 8001 reste prête avec la version 1.
+
+**Validation locale.** Copie propre Linux : 58 tests applicatifs sans saut, Ruff, 91,30 % de couverture combinée, deux tests Evidently séparés, Promtool et déploiement de test avec le vrai modèle réussis. Voir [le bilan et les commandes](retraining/etape_retraining.md).
+
+**Suite.** Valider la publication et la CI distante, puis assembler le pipeline global depuis la donnée brute jusqu'au modèle enregistré et finaliser les livrables.

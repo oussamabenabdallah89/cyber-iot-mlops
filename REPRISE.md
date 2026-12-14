@@ -1,4 +1,4 @@
-# Point de reprise : dérive des données
+# Point de reprise : réentraînement et rollback vérifiés
 
 Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : détection de connexions suspectes dans un réseau IoT. Sujet validé par l'enseignant.
 
@@ -7,12 +7,13 @@ Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : dé
 - Données RT-IoT2022 : 123 117 lignes brutes, 18 265 observations distinctes retenues, séparation sans doublons communs.
 - Quatre configurations comparées ; Random Forest sélectionnée sur validation.
 - Test final conservé : 1 258 attaques détectées, quatre attaques manquées, 23 fausses alertes.
-- MLflow : quatre runs historiques importés, version 1 de `cyber-iot-detector`, alias `candidate`.
+- MLflow : quatre runs historiques et deux réentraînements ; versions 1, 2 et 3 conservées. `candidate` pointe sur 3, `demo` sur 1. Le service principal reste figé sur 1.
 - API FastAPI : validation stricte de 81 variables, version précise, empreinte et logs JSON.
 - Docker : image construite, conteneur healthy, port local 8001, modèle exporté autonome.
-- Barrière de qualité portée à 52 tests applicatifs ; deux tests d'intégration Evidently séparés. Résultats mesurés : `reports/ci/checks.json` et `evidently_checks.json`.
+- Barrière de qualité : 58 tests applicatifs sans saut, 91,30 % de couverture sous Linux ; deux tests Evidently séparés. Pipeline local en copie propre réussi. Preuves : `reports/ci/checks.json`, `evidently_checks.json`, `local_pipeline.json`.
 - Evidently 0.7.23 : contrôle identique 0/81, validation 0/81, simulation à 90 % UDP 49/81 (alerte). Trois rapports réels, distances contrôlées indépendamment, test final non utilisé.
-- Vingt captures réelles et deux figures, avec légendes et manifeste.
+- Réentraînement sur train pondéré, candidat version 3 non promu (FPR simulé 2,043 % > 1 %). Démonstration Docker isolée 1 → 3 → 1 réussie, 60 références HTTP et retour aux scores initiaux. Premier échec de signature avec retour automatique conservé dans run_01.
+- Vingt-cinq captures réelles et deux figures, avec légendes et manifeste.
 
 ## Reprise pratique
 
@@ -58,8 +59,14 @@ Le script `scripts/run_drift.py` refuse d'écraser les résultats ; pour une rep
 
 ## Prochaine étape
 
-Démontrer un réentraînement traçable, une évaluation de candidat et un rollback vers une version vérifiée, puis finaliser les livrables. Ne pas utiliser le test final pour régler ces choix. L'alerte de dérive n'est pas une preuve de dégradation du modèle.
+Relier les étapes depuis la donnée brute jusqu'au modèle enregistré dans un pipeline global en une commande, puis finaliser rapport Word/PDF, PowerPoint et vidéo de trois minutes. Ne pas réutiliser le test final pour régler les choix. Aucun candidat ne doit être présenté comme supérieur en production sur la base de ces validations historiques.
 
 Consulter [le bilan d'observabilité](reports/monitoring/etape_monitoring.md), [le journal](reports/journal_avancement.md) et [les captures](reports/captures/README.md). Continuer à expliquer chaque étape et enregistrer les captures réelles.
 
 Vérification finale : `reports/monitoring/github_execution.json`, `github_checks.json`, `github_deployment.json` et `final_health.json`. Les preuves du dernier run sont enregistrées localement après le commit qu’elles valident, pour la prochaine synchronisation. Les quatre captures de supervision et la configuration sont déjà publiées.
+
+Validation finale de la dérive : commit publié `8ef009a`, [run GitHub n° 7](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49185004211) réussi sur les trois jobs (qualité, Evidently, déploiement de test). Les artefacts confirment 52 tests, 90,83 % de couverture et deux tests Evidently supplémentaires sans saut. Les preuves sont enregistrées localement dans `reports/drift/github_execution.json`, `github_qualite_checks.json`, `github_evidently_checks.json` et `github_deployment.json`, après le commit qu'elles valident, pour la prochaine synchronisation. Les archives téléchargées ont leurs empreintes vérifiées. `reports/drift/final_health.json` confirme le modèle local version 1 prêt après l'étape. Prochaine étape : réentraînement et rollback.
+
+Étape 9 : bilan `reports/retraining/etape_retraining.md`, incident `incident_signature.md`, résultat final `run_02/results.json`, preuve de rollback `run_02/deployment.json` (`success: true`). Conserver aussi `run_01`, dont le déploiement reste incomplet après échec et retour automatique. Modèles locaux : `models/retraining_run_01.joblib` et `retraining_run_02.joblib`. Contextes/images figés sous `output/lifecycle/`, journaux dans les volumes des projets `cyber-iot-lifecycle-run-01` et `cyber-iot-lifecycle-run-02`. Les deux projets sont arrêtés ; port 8002 libre. Le serveur MLflow a été relancé en arrière-plan sur 5055. Le service principal est prêt sur 8001 ; preuve `reports/retraining/final_health.json`.
+
+Reproduction de cette étape : choisir un nouveau dossier, par exemple `scripts/run_retraining.py --output reports/retraining/run_03`, puis `scripts/demo_lifecycle.py all --run run_03`, et `stop --run run_03`, avec `.venv-mlflow/Scripts/python.exe`. Prérequis décrits dans le bilan. Ne pas écraser les versions, résultats et images historiques. Aucun réentraînement n'est déclenché automatiquement par la CI GitHub.

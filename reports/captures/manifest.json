@@ -200,6 +200,56 @@
     "file_modified_utc": "2026-12-14T00:23:14.058400+00:00"
   },
   {
+    "file": "reports/captures/21_api_test_avant_rollback.jpg",
+    "kind": "capture réelle de Swagger UI sur l'API de test du cycle de vie",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "a5f3b00e6c762ce1043a41a797a6a5d186052ede70c2b41a974132adc5d865b6",
+    "file_modified_utc": "2026-12-14T00:41:55.559527+00:00"
+  },
+  {
+    "file": "reports/captures/22_mlflow_reentrainement.jpg",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "7aaa3134818693e9e4dc6ce8982c24b05b51ed1468e566d3a89d64385531ba0b",
+    "file_modified_utc": "2026-12-14T00:42:07.613635+00:00"
+  },
+  {
+    "file": "reports/captures/23_mlflow_candidat_corrige.jpg",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "88cd8765b5510a8d3b972d19e89e8ce037eaf5db1899ce5ae4661c19f7a4fffa",
+    "file_modified_utc": "2026-12-14T00:46:01.394503+00:00"
+  },
+  {
+    "file": "reports/captures/24_api_test_candidat_version_3.jpg",
+    "kind": "capture réelle de Swagger UI sur l'API de test du cycle de vie",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "00a16de6aa1e6c655992739258a3d6adf755982f032eca525c7590cfdfc0a84b",
+    "file_modified_utc": "2026-12-14T00:45:58.247971+00:00"
+  },
+  {
+    "file": "reports/captures/25_api_test_rollback_version_1.jpg",
+    "kind": "capture réelle de Swagger UI sur l'API de test du cycle de vie",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "1bb18737a114d98c9d5793bb5ece230809233e1ae321dcfcfc426ae0c9456c13",
+    "file_modified_utc": "2026-12-14T00:46:45.942596+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

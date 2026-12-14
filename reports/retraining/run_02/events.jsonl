@@ -1,0 +1,7 @@
+{"timestamp_utc": "2026-12-14T00:44:15.911815+00:00", "level": "INFO", "component": "retraining", "event": "training_started", "run_id": "fd84b45a19824f3286e75003efb0c688", "rows": 10959}
+{"timestamp_utc": "2026-12-14T00:44:21.221173+00:00", "level": "INFO", "component": "retraining", "event": "candidate_registered", "version": "3", "eligible_for_review": false}
+{"timestamp_utc": "2026-12-14T00:44:54.992069+00:00", "level": "INFO", "component": "lifecycle", "event": "baseline_ready", "model_version": "1", "checked_predictions": 20}
+{"timestamp_utc": "2026-12-14T00:45:20.859381+00:00", "level": "INFO", "component": "lifecycle", "event": "candidate_test_requested", "eligible_for_review": false, "production_promotion": false}
+{"timestamp_utc": "2026-12-14T00:45:29.757875+00:00", "level": "INFO", "component": "lifecycle", "event": "candidate_ready", "model_version": "3", "checked_predictions": 20}
+{"timestamp_utc": "2026-12-14T00:46:23.744355+00:00", "level": "INFO", "component": "lifecycle", "event": "rollback_complete", "model_version": "1", "checked_predictions": 20}
+{"timestamp_utc": "2026-12-14T01:00:24.641314+00:00", "level": "INFO", "component": "lifecycle", "event": "isolated_test_stopped"}

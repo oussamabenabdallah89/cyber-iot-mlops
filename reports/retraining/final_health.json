@@ -1,0 +1,9 @@
+{
+  "deployment_scope": "main_local_service",
+  "recorded_at_utc": "2026-12-14T01:01:38.7992678Z",
+  "ready": {
+    "status": "ready",
+    "model_name": "cyber-iot-detector",
+    "model_version": "1"
+  }
+}

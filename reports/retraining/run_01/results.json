@@ -1,0 +1,164 @@
+{
+  "completed_at_utc": "2026-12-14T00:38:56.311281+00:00",
+  "success": true,
+  "run_id": "4da87ca071f94086a2c9b4dc06a51bd3",
+  "experiment_id": "2",
+  "experiment_name": "Cyber-IoT - reentrainement trace",
+  "model_name": "cyber-iot-detector",
+  "baseline_version": "1",
+  "candidate_version": "2",
+  "model_uri": "models:/cyber-iot-detector/2",
+  "model_path": "models/retraining_run_01.joblib",
+  "model_sha256": "608574a88c9cd8201231a6215f2f7c2b9b4add74fd1f54da855e7cca5928520d",
+  "fit_seconds": 2.7079765999997107,
+  "decision_threshold": 0.44646316324185314,
+  "policy_sha256": "eb568fdde2fb9aa20126477dd153d1978ae5dc5a7156b2c3f4ea9d60da915dce",
+  "comparison": {
+    "baseline": {
+      "validation": {
+        "average_precision": 0.9994266292870914,
+        "roc_auc": 0.9996948886393227,
+        "precision": 0.981974921630094,
+        "recall": 0.9920823436262867,
+        "f1": 0.9870027569909413,
+        "false_positive_rate": 0.009623430962343096,
+        "confusion_matrix": [
+          [
+            2367,
+            23
+          ],
+          [
+            10,
+            1253
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.46004213097780233
+      },
+      "simulation": {
+        "average_precision": 0.998763823473254,
+        "roc_auc": 0.9989753360201628,
+        "precision": 0.9735735735735735,
+        "recall": 0.9848116646415553,
+        "f1": 0.9791603745092117,
+        "false_positive_rate": 0.02192326856003986,
+        "confusion_matrix": [
+          [
+            1963,
+            44
+          ],
+          [
+            25,
+            1621
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.46004213097780233
+      }
+    },
+    "candidate": {
+      "validation": {
+        "average_precision": 0.9994142572634128,
+        "roc_auc": 0.9996892568335336,
+        "precision": 0.9827315541601256,
+        "recall": 0.9912905779889153,
+        "f1": 0.9869925108395743,
+        "false_positive_rate": 0.009205020920502092,
+        "confusion_matrix": [
+          [
+            2368,
+            22
+          ],
+          [
+            11,
+            1252
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.44646316324185314
+      },
+      "simulation": {
+        "average_precision": 0.998770885727255,
+        "roc_auc": 0.9989829037009591,
+        "precision": 0.9753457606734817,
+        "recall": 0.9854191980558931,
+        "f1": 0.9803566032033847,
+        "false_positive_rate": 0.02042850024912805,
+        "confusion_matrix": [
+          [
+            1966,
+            41
+          ],
+          [
+            24,
+            1622
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.44646316324185314
+      }
+    }
+  },
+  "train_metrics": {
+    "average_precision": 0.9999859463208487,
+    "roc_auc": 0.9999925636182458,
+    "precision": 0.9957927951617145,
+    "recall": 0.9997360084477297,
+    "f1": 0.9977605058622052,
+    "false_positive_rate": 0.0022312090363965976,
+    "confusion_matrix": [
+      [
+        7155,
+        16
+      ],
+      [
+        1,
+        3787
+      ]
+    ],
+    "rows": 10959,
+    "threshold": 0.44646316324185314
+  },
+  "decision": {
+    "eligible_for_review": false,
+    "checks": [
+      {
+        "scenario": "validation",
+        "criterion": "false_positive_budget",
+        "passed": true
+      },
+      {
+        "scenario": "validation",
+        "criterion": "recall_preserved",
+        "passed": true
+      },
+      {
+        "scenario": "validation",
+        "criterion": "average_precision_preserved",
+        "passed": true
+      },
+      {
+        "scenario": "simulation",
+        "criterion": "false_positive_budget",
+        "passed": false
+      },
+      {
+        "scenario": "simulation",
+        "criterion": "recall_preserved",
+        "passed": true
+      },
+      {
+        "scenario": "simulation",
+        "criterion": "average_precision_preserved",
+        "passed": true
+      }
+    ],
+    "automatic_production_promotion": false,
+    "interpretation": "Comparaison expérimentale sur validation déjà utilisée ; aucune preuve indépendante de généralisation."
+  },
+  "weighted_udp_share_before_class_weights": 0.8999999999999999,
+  "training_rows": 10959,
+  "test_partition_used": false,
+  "registry_reload_matches": true,
+  "production_model_replaced": false
+}

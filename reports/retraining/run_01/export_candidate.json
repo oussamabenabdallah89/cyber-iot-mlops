@@ -1,0 +1,28 @@
+{
+  "source_model_name": "cyber-iot-detector",
+  "source_model_version": "2",
+  "source_model_uri": "models:/cyber-iot-detector/2",
+  "source_model_sha256": "608574a88c9cd8201231a6215f2f7c2b9b4add74fd1f54da855e7cca5928520d",
+  "decision_threshold": 0.44646316324185314,
+  "feature_count": 81,
+  "files_sha256": {
+    "artifacts/retraining_run_01.joblib": "608574a88c9cd8201231a6215f2f7c2b9b4add74fd1f54da855e7cca5928520d",
+    "code/cyber_iot/__init__.py": "be05a3cea258ffd95ffeb3fe8bc878cbbc90e8eb502e159ef9d3a23f21e545d4",
+    "code/cyber_iot/api.py": "80e7d86f19f48bf304f9b29fcfc7f7a2ce6ab810839105b0bbcd718d23b46be6",
+    "code/cyber_iot/artifacts.py": "782a4858f541c01749b3aefa912de0fd870d625a6372257782f0fd9c045b09ad",
+    "code/cyber_iot/deployment.py": "2f4dd38e701418377a70e02d96171229fec6f9561abc3081edaf9121f4ad4035",
+    "code/cyber_iot/drift.py": "56732e513433efd5e234f6c38c0dac3ef1ad5a515eb87587835975a7836519f5",
+    "code/cyber_iot/lifecycle.py": "11e764829277e0a2ea61833f77752e076af1bcc0f74164e07e92afd4113b5a87",
+    "code/cyber_iot/monitoring.py": "6a09011062e0f678050fcbc9213e8ae9c54e2a18eed8f0a36bb4386c1a2e762a",
+    "code/cyber_iot/tracking_model.py": "19397425b2fa6e8e57095fc1c84238ceaabc0edbf259677f86dbfb9cd2871e06",
+    "code/cyber_iot/training.py": "9c298924285f2f811eb62e48efafd7f8b6cbb4fb522feb0b38f245fbec44de60",
+    "conda.yaml": "0562b9f6d99607a3356d360941fabaab93ee4fec5e80bcca8eaed913018a0472",
+    "input_example.json": "ebc162869ce265ea7cb0ff15b760d45048780e4b4367b30ba8b34f3d3e2c0896",
+    "MLmodel": "b86330439526f7b80578202df189121c459b3300c7dc280cacad0fcaed2180eb",
+    "python_env.yaml": "261a984bcf072acb83e797c0b71236a8cce9d4f18aa07c08d0b6d47e3df6eb07",
+    "python_model.pkl": "2c671d9c6a4e51667ae7be21bfb0a84bf193d829be98c11e65c806b23d6ab2e1",
+    "registered_model_meta": "590eca134a0bacd98da1aff904e69d56c5221b41ae5cdef73930c68e97e6dce1",
+    "requirements.txt": "79fb69eb528c0bcf81559a3fe386b3774bcf1b7d610b70cd9cb5a6ceba0a76e2",
+    "serving_input_example.json": "9f68ad78c9ff655605166871e7c648f29daf37cc7925bc740c2b5b60516bc85e"
+  }
+}

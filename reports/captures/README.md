@@ -184,4 +184,34 @@ Légende proposée : « L'export HTML natif Evidently indique Dataset Drift dete
 
 Section du rapport : détection et réaction à la dérive. Une alerte sur les entrées ne démontre pas une dégradation du modèle. Les distances numériques et catégorielles ont été contrôlées indépendamment. Aucun réentraînement automatique n'a été lancé.
 
-Total à cette étape : vingt captures réelles et deux figures. Les prochains visuels porteront sur le réentraînement et le rollback, après leur réalisation.
+## Capture 21 - Version initiale de l'API de test
+
+![Version 1 avant changement](21_api_test_avant_rollback.jpg)
+
+Légende : « L'API de test sur le port 8002 identifie la version 1, son seuil et son empreinte avant le premier essai. » Le service principal utilise un autre port, 8001.
+
+## Capture 22 - Premier réentraînement suivi dans MLflow
+
+![Premier run réel](22_mlflow_reentrainement.jpg)
+
+Légende : « Le premier run réel conserve les FPR de référence et du candidat, l'origine actual_retraining et l'absence d'utilisation du test final. » Sa version 2 a ensuite échoué au contrôle HTTP à cause d'une signature de types incompatible ; cet essai est conservé pour la traçabilité.
+
+## Capture 23 - Réentraînement après correction de signature
+
+![Run corrigé](23_mlflow_candidat_corrige.jpg)
+
+Légende : « Le second run, associé à la version 3, reprend les mêmes données, paramètres et critères. Les métriques comparatives restent identiques ; le FPR simulé du candidat est 0,0204285, soit 2,043 %, au-dessus du budget de 1 %. » Le candidat n'est pas promu. Le commit affiché automatiquement par MLflow relève du dépôt parent ; la provenance du code exécuté est documentée par ses empreintes.
+
+## Capture 24 - Candidat version 3 servi en test
+
+![Candidat vérifié par HTTP](24_api_test_candidat_version_3.jpg)
+
+Légende : « Après vérification de vingt prédictions de train, /model sur le port de test 8002 identifie la version 3, son seuil et son empreinte. Ce déploiement est un exercice technique isolé. »
+
+## Capture 25 - Version 1 restaurée après rollback
+
+![Rollback vérifié](25_api_test_rollback_version_1.jpg)
+
+Légende : « Le même endpoint de test identifie de nouveau la version 1, avec le seuil et l'empreinte initiaux. Les vingt scores et décisions ont été vérifiés identiques à l'état initial. » La preuve complète 1 → 3 → 1 figure dans `reports/retraining/run_02/deployment.json`. Les conteneurs de test sont arrêtés après capture.
+
+Total : vingt-cinq captures réelles et deux figures, toutes issues de la solution.

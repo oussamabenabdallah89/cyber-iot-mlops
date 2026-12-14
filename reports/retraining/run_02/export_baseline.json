@@ -1,0 +1,22 @@
+{
+  "source_model_name": "cyber-iot-detector",
+  "source_model_version": "1",
+  "source_model_uri": "models:/cyber-iot-detector/1",
+  "source_model_sha256": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+  "decision_threshold": 0.46004213097780233,
+  "feature_count": 81,
+  "files_sha256": {
+    "artifacts/experimentation_01.joblib": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+    "code/cyber_iot/__init__.py": "be05a3cea258ffd95ffeb3fe8bc878cbbc90e8eb502e159ef9d3a23f21e545d4",
+    "code/cyber_iot/tracking_model.py": "19397425b2fa6e8e57095fc1c84238ceaabc0edbf259677f86dbfb9cd2871e06",
+    "code/cyber_iot/training.py": "9c298924285f2f811eb62e48efafd7f8b6cbb4fb522feb0b38f245fbec44de60",
+    "conda.yaml": "0562b9f6d99607a3356d360941fabaab93ee4fec5e80bcca8eaed913018a0472",
+    "input_example.json": "ccdc603d2da80dd379b5b3878b6774ef4baf7aa6a7761147f3c92a99a82043ad",
+    "MLmodel": "45a5934563ee4a76af9594fd56ad2ed38ec7afaadde88242c57dff9ebe82b745",
+    "python_env.yaml": "261a984bcf072acb83e797c0b71236a8cce9d4f18aa07c08d0b6d47e3df6eb07",
+    "python_model.pkl": "2c671d9c6a4e51667ae7be21bfb0a84bf193d829be98c11e65c806b23d6ab2e1",
+    "registered_model_meta": "31a489bc24eed78c0e8d6dbf0673fed962e29bda9723626286eafd93433416e7",
+    "requirements.txt": "79fb69eb528c0bcf81559a3fe386b3774bcf1b7d610b70cd9cb5a6ceba0a76e2",
+    "serving_input_example.json": "ea1798dae6d4b190ac45e6721cbadce20c55819c56e46f95a352c6deb7f96912"
+  }
+}

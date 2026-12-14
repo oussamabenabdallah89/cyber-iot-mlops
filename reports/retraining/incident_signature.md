@@ -1,0 +1,9 @@
+# Incident de signature détecté pendant le premier essai
+
+Le 13 décembre 2026, la première version réentraînée (version 2, `run_01`) chargeait son modèle mais refusait certaines prédictions HTTP. La signature MLflow avait été inférée sur les types du CSV, dont des compteurs entiers, tandis que FastAPI transmet les mesures numériques sous forme de float64. MLflow refusait leur conversion vers les entiers de cette signature.
+
+Le contrôle des vingt prédictions a détecté l'incompatibilité et le script a automatiquement restauré l'image de référence. La version 1 a ensuite été vérifiée sur vingt requêtes ; l'événement `failure_rollback_complete` et ses scores sont conservés dans `run_01/deployment.json` et `events.jsonl`. Le premier essai reste marqué comme incomplet (`success: false`). Il n'est pas présenté comme un déploiement réussi.
+
+La fonction `serving_sample` aligne désormais les entrées utilisées pour inférer la signature sur le contrat numérique réel de l'API. Un test de régression vérifie la conversion et l'exclusion de la cible. Un second réentraînement (`run_02`, version 3) a été exécuté avec les mêmes données, la même politique, les mêmes paramètres et les mêmes graines. Les six critères et toutes les métriques des deux scénarios sont identiques au premier essai ; aucun seuil ni hyperparamètre n'a été ajusté après résultat. Les deux runs et les deux versions sont conservés dans MLflow.
+
+Les contrôles HTTP de la seconde démonstration constituent la vérification d'intégration de cette correction ; leur résultat final se trouve dans `run_02/deployment.json`. La version 2 est conservée pour la traçabilité, avec un tag signalant l'échec de compatibilité HTTP. La version 3 demeure un candidat non promu, car son taux de fausses alertes simulées dépasse le plafond expérimental.

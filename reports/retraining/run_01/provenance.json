@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "train": {
+      "path": "data/processed/experimentation_01/train.csv",
+      "sha256": "552d3931d3a8b8c993cf54c79bdd69b1d4df184f29e7e1626853957cd9d48907"
+    },
+    "validation": {
+      "path": "data/processed/experimentation_01/validation.csv",
+      "sha256": "d381df2b91463f5a45036a05a1d3651767321881ff9b656f233823d24872b6c4"
+    },
+    "simulation": {
+      "path": "data/drift/run_01/simulation.csv",
+      "sha256": "7757888628e8635b01c842d2d46e68706965c10d9cd7d037084b833e7251816a"
+    }
+  },
+  "sources": {
+    "scripts/run_retraining.py": "32e34f4a8abed1e3972333f84c2cda44de5578d4a92ed53b5b56bc25fb023273",
+    "src/cyber_iot/lifecycle.py": "11e764829277e0a2ea61833f77752e076af1bcc0f74164e07e92afd4113b5a87",
+    "src/cyber_iot/training.py": "9c298924285f2f811eb62e48efafd7f8b6cbb4fb522feb0b38f245fbec44de60",
+    "src/cyber_iot/tracking_model.py": "19397425b2fa6e8e57095fc1c84238ceaabc0edbf259677f86dbfb9cd2871e06",
+    "configs/serving.json": "e3409d1da03137dac7d09b6d354c001f8870e77f209ad33a1f7a6b6f0084e94b",
+    "configs/retraining.json": "eb568fdde2fb9aa20126477dd153d1978ae5dc5a7156b2c3f4ea9d60da915dce",
+    "requirements-mlflow-lock.txt": "cfa0d3b3f7ce59b2778c9da7fab5577f02056d87dce78eb4461cfc4b378410a4"
+  },
+  "final_test_used": false,
+  "train_validation_overlap": 0,
+  "simulation_derived_from_validation": true,
+  "python": "3.12.3",
+  "packages": {
+    "mlflow": "3.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.5.3",
+    "cloudpickle": "3.1.3"
+  }
+}

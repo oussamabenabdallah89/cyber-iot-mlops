@@ -1,0 +1,23 @@
+{
+  "policy_id": "retraining-policy-01",
+  "candidate": {
+    "family": "random_forest",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "random_state": 43,
+    "n_jobs": 2
+  },
+  "training_reweighting": {
+    "protocol": "udp",
+    "target_share": 0.9
+  },
+  "threshold_max_fpr": 0.01,
+  "gate": {
+    "max_fpr": 0.01,
+    "recall_tolerance": 0.002,
+    "average_precision_tolerance": 0.005
+  },
+  "evaluation": "Historical validation and its fixed simulated resampling; neither is a new independent test. No final test access, no hyperparameter search.",
+  "deployment": "Technical demonstration on isolated test API only; no automatic production promotion, regardless of gate result."
+}
