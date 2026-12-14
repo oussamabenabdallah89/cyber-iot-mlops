@@ -214,4 +214,16 @@ Légende : « Après vérification de vingt prédictions de train, /model sur le
 
 Légende : « Le même endpoint de test identifie de nouveau la version 1, avec le seuil et l'empreinte initiaux. Les vingt scores et décisions ont été vérifiés identiques à l'état initial. » La preuve complète 1 → 3 → 1 figure dans `reports/retraining/run_02/deployment.json`. Les conteneurs de test sont arrêtés après capture.
 
-Total : vingt-cinq captures réelles et deux figures, toutes issues de la solution.
+## Capture 26 - Les cinq runs de la commande unique
+
+![Exécution et quatre candidats](26_mlflow_pipeline_complet.jpg)
+
+Légende : « La commande run_pipeline.ps1 crée un run parent et quatre runs enfants dans un registre MLflow neuf. Les cinq exécutions sont terminées ; les modèles ont été entraînés à partir du CSV public téléchargé par la même commande. » L'interface sur 5056 est distincte du suivi historique sur 5055.
+
+## Capture 27 - Sélection et modèle enregistré
+
+![Métriques du candidat sélectionné](27_mlflow_selection_pipeline.jpg)
+
+Légende : « Le run parent conserve les métriques de validation du candidat sélectionné, les liens vers les quatre enfants et le modèle enregistré. Le tag final_test_evaluated=false indique que cette démonstration n'a pas réévalué le test final historique. » Les valeurs affichées concernent la validation, pas un nouveau test indépendant.
+
+Total : vingt-sept captures réelles et deux figures, toutes issues de la solution.

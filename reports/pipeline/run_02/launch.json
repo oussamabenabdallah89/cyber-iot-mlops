@@ -1,0 +1,7 @@
+{
+  "ui_url": "http://127.0.0.1:5056",
+  "ui_ready": true,
+  "training_success": true,
+  "recorded_at_utc": "2026-12-14T01:15:11.6554229Z",
+  "container": "cyber-iot-pipeline-ui-run-02"
+}

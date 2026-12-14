@@ -107,3 +107,17 @@
 **Validation locale.** Copie propre Linux : 58 tests applicatifs sans saut, Ruff, 91,30 % de couverture combinée, deux tests Evidently séparés, Promtool et déploiement de test avec le vrai modèle réussis. Voir [le bilan et les commandes](retraining/etape_retraining.md).
 
 **Suite.** Valider la publication et la CI distante, puis assembler le pipeline global depuis la donnée brute jusqu'au modèle enregistré et finaliser les livrables.
+
+**Validation finale de l'étape 9.** Commit publié aa93f4f ; run GitHub n° 8 réussi sur les trois jobs, avec 58 tests, 91,30 % de couverture et deux tests Evidently séparés. Les artefacts sont téléchargés, leurs empreintes vérifiées et les preuves conservées localement pour la prochaine synchronisation. La démonstration de rollback locale est distincte du déploiement de référence de la CI.
+
+## Étape 10 - Pipeline global en une commande
+
+**Ce qui a été fait.** Lanceur PowerShell Docker sans Python local requis, source UCI téléchargée et contrôlée, audit/préparation/séparation, quatre modèles entraînés avec suivi MLflow, sélection sur validation et vérification du modèle rechargé depuis un registre isolé. Les dossiers existants sont protégés et chaque étape conserve son statut et ses événements.
+
+**Résultat réel.** Réalisation run_02 réussie à partir d'un dossier neuf : 123 117 lignes brutes, 18 265 observations distinctes, 81 variables, sélection random_forest_None, seuil 0,46004213097780233, registre cyber-iot-detector-pipeline version 1. Les vingt références de train sont conformes après rechargement. Le test final n'est pas réévalué et le service principal reste sur sa version 1. Les cinq runs sont consultables sur 5056.
+
+**Traçabilité.** Un premier essai arrêté à l'initialisation du suivi reste conservé ; le Dockerfile manquant dans l'image est ajouté. Les CSV reproduisent les données après normalisation des fins de ligne. La forêt retrouve ses métriques de validation ; de faibles écarts numériques des régressions entre Windows et Linux sont consignés sans réajustement. Voir [le bilan](pipeline/etape_pipeline.md).
+
+**Vérification.** Trois nouveaux tests sur fixtures couvrent registre réel, échec et protection des résultats. Mesures des sous-processus combinées avec Coverage.py. CI locale propre : 61 tests sans saut, Ruff, 92,16 % de couverture Linux, deux tests Evidently, Promtool, contrôle négatif à 99 % et déploiement de test réussis. Deux captures ajoutées : total 27 captures et deux figures.
+
+**Suite.** Valider la publication et la CI distante, puis préparer le rapport final, le PowerPoint et la vidéo.

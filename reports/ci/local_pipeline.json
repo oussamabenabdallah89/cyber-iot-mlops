@@ -1,10 +1,10 @@
 {
-  "recorded_at_utc": "2026-12-14T01:00:25.024988+00:00",
+  "recorded_at_utc": "2026-12-14T01:15:51.361899+00:00",
   "success": true,
   "execution": "local Docker, pas une exécution GitHub Actions",
   "clean_context_without_model_before_tests": true,
   "evidently_integration": {
-    "recorded_at_utc": "2026-12-14T01:00:47.243992+00:00",
+    "recorded_at_utc": "2026-12-14T01:16:28.424796+00:00",
     "success": true,
     "system": "Linux",
     "python": "3.12.16",
@@ -17,9 +17,9 @@
   },
   "coverage_gate_negative_control_exit_code": 2,
   "model_archive_sha256": "121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb",
-  "runtime_image_id": "sha256:810d11368cc98dc5688ad13dbe8619bed22dab83694f728447d8fdb75ce9f920",
+  "runtime_image_id": "sha256:9fc84c2352bc8c0ab8a249d48bf0782d3d7e28741d3c274fc627b58540199eca",
   "checks": {
-    "recorded_at_utc": "2026-12-14T01:00:34.409316+00:00",
+    "recorded_at_utc": "2026-12-14T01:15:59.904789+00:00",
     "success": true,
     "python": "3.12.16",
     "system": "Linux",
@@ -27,11 +27,11 @@
       "coverage": "7.18.0",
       "ruff": "0.17.7"
     },
-    "tests_run": 58,
+    "tests_run": 61,
     "skipped": 0,
     "failures": 0,
     "errors": 0,
-    "coverage_percent": 91.30434782608695,
+    "coverage_percent": 92.15686274509804,
     "coverage_minimum": 80.0,
     "lint_passed": true,
     "coverage_scope": [
@@ -40,5 +40,5 @@
     ]
   },
   "ephemeral_environment_removed": true,
-  "source_snapshot_sha256": "480988fb6650e20824a24729a181b947444dcb2680078fb86e84dfa3ea284721"
+  "source_snapshot_sha256": "982d9e9181a163bb68cc4f00f7e0af82fb0703c9b0e8c604d2aae00a59576679"
 }

@@ -31,12 +31,18 @@ def main():
     if lint.returncode:
         return lint.returncode
     measurement = coverage.Coverage(config_file=str(ROOT / ".coveragerc"))
+    measurement.erase()
     measurement.start()
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"))
     output = io.StringIO()
     result = unittest.TextTestRunner(stream=output, verbosity=2).run(suite)
     measurement.stop()
     measurement.save()
+    # Combiner dans le fichier canonique, distinct du fichier suffixé du parent.
+    combined = coverage.Coverage(config_file=str(ROOT / ".coveragerc"))
+    combined.combine(strict=True)
+    combined.save()
+    measurement = combined
     (destination / "tests.log").write_text(output.getvalue(), encoding="utf-8")
     print(output.getvalue(), end="")
     table = io.StringIO()

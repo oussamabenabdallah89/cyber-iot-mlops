@@ -1,5 +1,6 @@
 [run]
 branch = True
+patch = subprocess
 source = src/cyber_iot, scripts
 data_file = reports/ci/.coverage
 

@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-14T01:00:34.409316+00:00",
+  "recorded_at_utc": "2026-12-14T01:15:59.904789+00:00",
   "success": true,
   "python": "3.12.16",
   "system": "Linux",
@@ -7,11 +7,11 @@
     "coverage": "7.18.0",
     "ruff": "0.17.7"
   },
-  "tests_run": 58,
+  "tests_run": 61,
   "skipped": 0,
   "failures": 0,
   "errors": 0,
-  "coverage_percent": 91.30434782608695,
+  "coverage_percent": 92.15686274509804,
   "coverage_minimum": 80.0,
   "lint_passed": true,
   "coverage_scope": [

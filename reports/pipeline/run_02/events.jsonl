@@ -1,0 +1,6 @@
+{"timestamp_utc": "2026-12-14T01:14:27.507725+00:00", "level": "INFO", "component": "full_pipeline", "event": "source_brute_et_empreinte", "status": "success"}
+{"timestamp_utc": "2026-12-14T01:14:42.435386+00:00", "level": "INFO", "component": "full_pipeline", "event": "audit_et_preparation", "status": "success"}
+{"timestamp_utc": "2026-12-14T01:14:50.880501+00:00", "level": "INFO", "component": "full_pipeline", "event": "initialisation_du_suivi", "status": "success"}
+{"timestamp_utc": "2026-12-14T01:15:00.250624+00:00", "level": "INFO", "component": "full_pipeline", "event": "entrainement_et_evaluation_validation", "status": "success"}
+{"timestamp_utc": "2026-12-14T01:15:00.872527+00:00", "level": "INFO", "component": "full_pipeline", "event": "selection_et_sauvegarde", "status": "success"}
+{"timestamp_utc": "2026-12-14T01:15:05.815778+00:00", "level": "INFO", "component": "full_pipeline", "event": "enregistrement_et_rechargement_registry", "status": "success"}

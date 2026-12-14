@@ -20,7 +20,13 @@ RUN groupadd --gid 10001 app \
     && mkdir -p /app/runtime \
     && chown app:app /app/runtime
 
+FROM base AS pipeline
+COPY Dockerfile ./Dockerfile
+COPY scripts/ ./scripts/
+CMD ["python", "scripts/run_full_pipeline.py"]
+
 FROM base AS test
+COPY Dockerfile ./Dockerfile
 COPY requirements-dev-lock.txt .coveragerc pyproject.toml ./
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements-dev-lock.txt
 COPY tests/ ./tests/

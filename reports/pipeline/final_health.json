@@ -1,0 +1,9 @@
+{
+  "isolated_mlflow_ui": 200,
+  "main_service": {
+    "status": "ready",
+    "model_name": "cyber-iot-detector",
+    "model_version": "1"
+  },
+  "recorded_at_utc": "2026-12-14T01:18:03.8747937Z"
+}

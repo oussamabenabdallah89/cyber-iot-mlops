@@ -14,11 +14,23 @@ Classifier un flux réseau en normal ou suspect, comparer deux modèles, puis d�
 
 La Random Forest retenue détecte 1 258 attaques sur 1 262 et produit 23 fausses alertes sur 2 391 connexions normales du test dédupliqué. Ces résultats expérimentaux ne constituent pas une validation en réseau réel.
 
-MLflow conserve les quatre runs historiques et deux réentraînements réellement suivis. L'API principale charge la version 1 et valide les requêtes. La barrière de qualité comprend 58 tests applicatifs sans saut, avec 91,30 % de couverture combinée sous Linux ; deux tests Evidently supplémentaires s'exécutent séparément. La CI/CD GitHub Actions, Docker et la supervision Prometheus/Grafana/Loki/Alloy sont démontrés. Evidently détecte la dérive simulée de 49 variables sur 81, contre zéro sur la validation historique. Un candidat version 3 est comparé, servi sur une API de test puis remplacé par la version 1 avec vérification des mêmes scores. Il reste non promu : son FPR simulé de 2,043 % dépasse le budget de 1 %. Le pipeline global depuis la donnée brute jusqu'au registre en une commande reste à finaliser.
+MLflow conserve les quatre runs historiques et deux réentraînements réellement suivis. L'API principale charge la version 1 et valide les requêtes. La barrière de qualité comprend 61 tests applicatifs sans saut, avec 92,16 % de couverture combinée sous Linux ; deux tests Evidently supplémentaires s'exécutent séparément. La CI/CD GitHub Actions, Docker et la supervision Prometheus/Grafana/Loki/Alloy sont démontrés. Evidently détecte la dérive simulée de 49 variables sur 81, contre zéro sur la validation historique. Un candidat version 3 est comparé, servi sur une API de test puis remplacé par la version 1 avec vérification des mêmes scores. Il reste non promu : son FPR simulé de 2,043 % dépasse le budget de 1 %. Le pipeline global depuis le téléchargement public jusqu'au registre isolé fonctionne maintenant en une commande, avec quatre entraînements et vérification du modèle rechargé.
 
 Consulter [le journal explicatif](reports/journal_avancement.md), [le bilan MLflow](reports/mlflow/etape_mlflow.md), [le bilan API](reports/api/etape_api.md), [le bilan Docker](reports/docker/etape_docker.md) et [les captures et figures du rapport](reports/captures/README.md).
 
-## Lancement depuis un dépôt neuf
+## Données brutes vers MLflow en une commande
+
+Depuis un clone propre, avec Docker Desktop démarré, PowerShell et un accès réseau :
+
+```powershell
+.\scripts\run_pipeline.ps1 -Run run_01
+```
+
+La commande construit l'environnement Python verrouillé dans Docker, télécharge et vérifie la source UCI, audite/prépare les données, entraîne quatre configurations, les compare sur validation puis enregistre et recharge le modèle retenu dans MLflow. Aucun Python local, modèle ou registre préexistants ne sont requis pour cette voie. Le test final historique n'est pas réévalué. Le registre est isolé du service principal.
+
+Les résultats conservés sur cet ordinateur sont ceux de `run_02` ; les identifiants existants sont protégés contre l'écrasement. Pour une nouvelle réalisation locale : `.\scripts\run_pipeline.ps1 -Run run_03 -UiPort 5057` (identifiant et port libres). Artefacts et base : `output/full-pipeline/<identifiant>/`. Preuves publiables : `reports/pipeline/<identifiant>/`. Consultation conservée : http://127.0.0.1:5056. Voir [le bilan, les limites et la reprise](reports/pipeline/etape_pipeline.md).
+
+## Servir la version de référence depuis un dépôt neuf
 
 Prérequis : Git, Python 3.12 ou supérieur et Docker Desktop disponible. Depuis un clone du dépôt :
 
@@ -140,7 +152,7 @@ Le premier essai a aussi démontré un retour automatique après une incompatibi
 
 ## Suite prévue
 
-1. Relier extraction, préparation, entraînement et enregistrement dans un pipeline complet en une commande.
-2. Finaliser rapport, présentation et vidéo à partir des résultats réels.
+1. Finaliser le rapport Word/PDF et le PowerPoint à partir des bilans et captures réelles.
+2. Préparer la démonstration, la vidéo de trois minutes et la vérification finale des livrables.
 
 Architecture cible : CSV UCI → ingestion → validation/préparation → entraînement → MLflow → API Docker → métriques/logs et analyse de dérive.

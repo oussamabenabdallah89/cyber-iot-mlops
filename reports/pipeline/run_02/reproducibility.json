@@ -1,0 +1,73 @@
+{
+  "selected_candidate_matches": true,
+  "partition_comparison": {
+    "train": {
+      "same_after_crlf_to_lf_normalization": true,
+      "pipeline_csv_sha256": "0f0fa4fe171a74f2328bbd52ffda65ede5c792131856db7da07bae02ee7934f7"
+    },
+    "validation": {
+      "same_after_crlf_to_lf_normalization": true,
+      "pipeline_csv_sha256": "cbf2b53db260c06a655b422a977769931d3fcb22f549ef3d6c65c1a96d4a3fd3"
+    }
+  },
+  "candidate_comparisons": [
+    {
+      "candidate": "logistic_regression_0.1",
+      "validation_metric_differences_new_minus_original": {
+        "average_precision": -5.203720208069029e-07,
+        "roc_auc": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "rows": 0,
+        "threshold": -3.306544882475393e-05
+      },
+      "exact_numeric_match": false
+    },
+    {
+      "candidate": "logistic_regression_1.0",
+      "validation_metric_differences_new_minus_original": {
+        "average_precision": 0.0,
+        "roc_auc": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "rows": 0,
+        "threshold": 4.799369967889433e-06
+      },
+      "exact_numeric_match": false
+    },
+    {
+      "candidate": "random_forest_12",
+      "validation_metric_differences_new_minus_original": {
+        "average_precision": 0.0,
+        "roc_auc": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "rows": 0,
+        "threshold": 0.0
+      },
+      "exact_numeric_match": true
+    },
+    {
+      "candidate": "random_forest_None",
+      "validation_metric_differences_new_minus_original": {
+        "average_precision": 0.0,
+        "roc_auc": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "rows": 0,
+        "threshold": 0.0
+      },
+      "exact_numeric_match": true
+    }
+  ],
+  "interpretation": "CSV content matches after line-ending normalization. Both forests reproduce saved validation metrics exactly; logistic thresholds and one AP show small Windows/Linux numeric differences. Model bytes are not expected identical.",
+  "source": "saved validation results only; no final test reevaluation"
+}

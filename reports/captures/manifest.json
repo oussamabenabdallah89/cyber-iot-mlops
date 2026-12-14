@@ -250,6 +250,26 @@
     "file_modified_utc": "2026-12-14T00:46:45.942596+00:00"
   },
   {
+    "file": "reports/captures/26_mlflow_pipeline_complet.jpg",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "56b19061ce16b1d45e6af0468792563a7663ceb5d75dabbf6ee6fe78ed764701",
+    "file_modified_utc": "2026-12-14T01:17:00.631145+00:00"
+  },
+  {
+    "file": "reports/captures/27_mlflow_selection_pipeline.jpg",
+    "kind": "capture réelle de MLflow",
+    "size_px": [
+      1280,
+      720
+    ],
+    "sha256": "2c179f6fbf59534094573d440566dd0b199d961a718af39eaf379dc817bc922b",
+    "file_modified_utc": "2026-12-14T01:16:51.737260+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

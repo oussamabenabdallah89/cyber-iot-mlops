@@ -1,4 +1,4 @@
-# Point de reprise : réentraînement et rollback vérifiés
+# Point de reprise : pipeline complet en une commande vérifié
 
 Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : détection de connexions suspectes dans un réseau IoT. Sujet validé par l'enseignant.
 
@@ -10,10 +10,11 @@ Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : dé
 - MLflow : quatre runs historiques et deux réentraînements ; versions 1, 2 et 3 conservées. `candidate` pointe sur 3, `demo` sur 1. Le service principal reste figé sur 1.
 - API FastAPI : validation stricte de 81 variables, version précise, empreinte et logs JSON.
 - Docker : image construite, conteneur healthy, port local 8001, modèle exporté autonome.
-- Barrière de qualité : 58 tests applicatifs sans saut, 91,30 % de couverture sous Linux ; deux tests Evidently séparés. Pipeline local en copie propre réussi. Preuves : `reports/ci/checks.json`, `evidently_checks.json`, `local_pipeline.json`.
+- Barrière de qualité : 61 tests applicatifs sans saut, 92,16 % de couverture sous Linux ; deux tests Evidently séparés. Pipeline CI local en copie propre réussi. Preuves : `reports/ci/checks.json`, `evidently_checks.json`, `local_pipeline.json`.
 - Evidently 0.7.23 : contrôle identique 0/81, validation 0/81, simulation à 90 % UDP 49/81 (alerte). Trois rapports réels, distances contrôlées indépendamment, test final non utilisé.
 - Réentraînement sur train pondéré, candidat version 3 non promu (FPR simulé 2,043 % > 1 %). Démonstration Docker isolée 1 → 3 → 1 réussie, 60 références HTTP et retour aux scores initiaux. Premier échec de signature avec retour automatique conservé dans run_01.
-- Vingt-cinq captures réelles et deux figures, avec légendes et manifeste.
+- Pipeline global `.\scripts\run_pipeline.ps1` vérifié sur source publique dans un dossier neuf : quatre entraînements, modèle sélectionné et registre isolé rechargé. Réalisation conservée `run_02`, consultation MLflow sur 5056.
+- Vingt-sept captures réelles et deux figures, avec légendes et manifeste.
 
 ## Reprise pratique
 
@@ -59,7 +60,7 @@ Le script `scripts/run_drift.py` refuse d'écraser les résultats ; pour une rep
 
 ## Prochaine étape
 
-Relier les étapes depuis la donnée brute jusqu'au modèle enregistré dans un pipeline global en une commande, puis finaliser rapport Word/PDF, PowerPoint et vidéo de trois minutes. Ne pas réutiliser le test final pour régler les choix. Aucun candidat ne doit être présenté comme supérieur en production sur la base de ces validations historiques.
+Finaliser rapport Word/PDF, PowerPoint et vidéo de trois minutes, puis répéter la démonstration et vérifier les livrables. Ne pas réutiliser le test final pour régler les choix. Aucun candidat ne doit être présenté comme supérieur en production sur la base de ces validations historiques.
 
 Consulter [le bilan d'observabilité](reports/monitoring/etape_monitoring.md), [le journal](reports/journal_avancement.md) et [les captures](reports/captures/README.md). Continuer à expliquer chaque étape et enregistrer les captures réelles.
 
@@ -70,3 +71,11 @@ Validation finale de la dérive : commit publié `8ef009a`, [run GitHub n° 7](h
 Étape 9 : bilan `reports/retraining/etape_retraining.md`, incident `incident_signature.md`, résultat final `run_02/results.json`, preuve de rollback `run_02/deployment.json` (`success: true`). Conserver aussi `run_01`, dont le déploiement reste incomplet après échec et retour automatique. Modèles locaux : `models/retraining_run_01.joblib` et `retraining_run_02.joblib`. Contextes/images figés sous `output/lifecycle/`, journaux dans les volumes des projets `cyber-iot-lifecycle-run-01` et `cyber-iot-lifecycle-run-02`. Les deux projets sont arrêtés ; port 8002 libre. Le serveur MLflow a été relancé en arrière-plan sur 5055. Le service principal est prêt sur 8001 ; preuve `reports/retraining/final_health.json`.
 
 Reproduction de cette étape : choisir un nouveau dossier, par exemple `scripts/run_retraining.py --output reports/retraining/run_03`, puis `scripts/demo_lifecycle.py all --run run_03`, et `stop --run run_03`, avec `.venv-mlflow/Scripts/python.exe`. Prérequis décrits dans le bilan. Ne pas écraser les versions, résultats et images historiques. Aucun réentraînement n'est déclenché automatiquement par la CI GitHub.
+
+Publication finale de l'étape 9 : commit `aa93f4f`, [run GitHub n° 8](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49189069863) réussi sur les trois jobs. Les archives vérifiées confirment 58 tests, 91,30 % de couverture, deux tests Evidently et le déploiement HTTP de référence. Preuves finales enregistrées localement sous `reports/retraining/github_*.json` pour la prochaine synchronisation. `registry_state.json` confirme `candidate=3`, `demo=1`, trois versions conservées. Prochaine étape : pipeline global en une commande, puis livrables finaux.
+
+Étape 10 : `reports/pipeline/etape_pipeline.md`. Réalisation réussie `reports/pipeline/run_02/`, artefacts/base dans `output/full-pipeline/run_02/`. Registre distinct `cyber-iot-detector-pipeline`, version 1, run parent ae90f544e475480b89bfa7c7fb4e7eea et quatre runs enfants. La forêt sélectionnée et son seuil reproduisent les métriques de validation historiques ; petites différences numériques pour les régressions et fins de ligne CSV différentes entre OS, consignées dans reproducibility.json. Aucun nouveau test final. Conserver aussi le run_01 échoué au contrôle de provenance avant entraînement.
+
+Le conteneur `cyber-iot-pipeline-ui-run-02` est laissé en fonctionnement sur 5056. Relancer sa consultation avec `docker start cyber-iot-pipeline-ui-run-02` si nécessaire. La base contient des URI Linux : consulter via ce conteneur et conserver le dossier d'artefacts. Pour une nouvelle réalisation : `.\scripts\run_pipeline.ps1 -Run run_03 -UiPort 5057` avec identifiant et port libres. Le script utilise Docker, sans environnement Python local ni modèle préexistants ; il refuse l'écrasement. La pile principale sur 8001 conserve son modèle version 1.
+
+La couverture inclut les sous-processus de test : `patch = subprocess`, combinaison dans un fichier canonique via une seconde instance Coverage. Le contrôle négatif de couverture à 99 % est validé dans la CI locale. Les trois nouveaux tests sur fixtures vérifient le registre réellement créé, les erreurs et la protection des résultats. Le pipeline métier RT-IoT2022 n'est pas relancé automatiquement à chaque push CI.

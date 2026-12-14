@@ -64,3 +64,9 @@ Pour les captures intermédiaires, remplacer `all` par les trois commandes succe
 Six nouveaux tests unitaires vérifient pondération, signature et décision. Le cycle HTTP constitue la vérification réelle d'intégration du candidat et du rollback. La CI vérifie le logiciel sur fixtures et la release version 1 ; elle ne relance pas ces entraînements à chaque push.
 
 Captures 21 à 25, avec [légendes](../captures/README.md). Références : [RT-IoT2022, UCI, CC BY 4.0](https://doi.org/10.24432/C5P338), [MLflow Registry](https://mlflow.org/docs/latest/ml/model-registry/), [RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html), [Docker Compose](https://docs.docker.com/compose/).
+
+## Validation finale et publication
+
+Pipeline local en copie propre : 58 tests applicatifs sans saut, Ruff et 91,30 % de couverture combinée sous Linux, deux tests Evidently supplémentaires, Promtool et déploiement de test réussis. Le commit publié `aa93f4f` est validé par le [run GitHub n° 8](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49189069863), dont les trois jobs réussissent. Les artefacts téléchargés et vérifiés par SHA-256 confirment ces résultats et les vingt références HTTP du modèle version 1 en CI. Cette CI ne rejoue pas le cycle local version 1 → 3 → 1 : ses preuves restent dans `run_02/deployment.json`.
+
+Les preuves finales `github_execution.json`, `github_qualite_checks.json`, `github_evidently_checks.json`, `github_deployment.json` et `registry_state.json` sont enregistrées localement après le commit qu'elles valident, pour la prochaine synchronisation. Les résultats des entraînements, la preuve du rollback et les captures sont déjà publiés. Le service principal a été confirmé prêt avec la version 1 après les vérifications.

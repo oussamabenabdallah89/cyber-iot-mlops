@@ -1,0 +1,36 @@
+{
+  "success": false,
+  "scope": "isolated_raw_to_registry",
+  "steps": [
+    {
+      "name": "source_brute_et_empreinte",
+      "started_at_utc": "2026-12-14T01:13:30.722982+00:00",
+      "status": "success",
+      "seconds": 5.6557815310006845,
+      "completed_at_utc": "2026-12-14T01:13:36.397215+00:00"
+    },
+    {
+      "name": "audit_et_preparation",
+      "started_at_utc": "2026-12-14T01:13:36.432734+00:00",
+      "status": "success",
+      "seconds": 15.291210400999262,
+      "completed_at_utc": "2026-12-14T01:13:52.828950+00:00"
+    },
+    {
+      "name": "initialisation_du_suivi",
+      "started_at_utc": "2026-12-14T01:13:52.855380+00:00",
+      "status": "failed",
+      "error_type": "FileNotFoundError",
+      "seconds": 5.338217334001456,
+      "completed_at_utc": "2026-12-14T01:13:58.213468+00:00"
+    }
+  ],
+  "test_partition_evaluated": false,
+  "production_model_replaced": false,
+  "initial_state": {
+    "raw_data_present": false,
+    "model_present": false,
+    "mlflow_database_present": false
+  },
+  "source_mode": "public_download"
+}

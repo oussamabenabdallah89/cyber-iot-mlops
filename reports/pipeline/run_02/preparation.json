@@ -1,0 +1,47 @@
+{
+  "raw_rows": 123117,
+  "feature_count": 81,
+  "excluded_columns": [
+    "Unnamed: 0",
+    "id.orig_p",
+    "id.resp_p",
+    "Attack_type"
+  ],
+  "binary_conflict_groups_removed": 7,
+  "binary_conflict_rows_removed": 503,
+  "duplicate_rows_removed_after_conflicts": 104349,
+  "clean_rows": 18265,
+  "clean_binary_counts": {
+    "0": 11952,
+    "1": 6313
+  },
+  "mixed_attack_family_groups": 3,
+  "partitions": {
+    "train": {
+      "rows": 10959,
+      "binary_counts": {
+        "0": 7171,
+        "1": 3788
+      },
+      "csv_sha256": "0f0fa4fe171a74f2328bbd52ffda65ede5c792131856db7da07bae02ee7934f7"
+    },
+    "validation": {
+      "rows": 3653,
+      "binary_counts": {
+        "0": 2390,
+        "1": 1263
+      },
+      "csv_sha256": "cbf2b53db260c06a655b422a977769931d3fcb22f549ef3d6c65c1a96d4a3fd3"
+    },
+    "test": {
+      "rows": 3653,
+      "binary_counts": {
+        "0": 2391,
+        "1": 1262
+      }
+    }
+  },
+  "overlapping_groups": 0,
+  "test_exported": false,
+  "test_evaluated": false
+}

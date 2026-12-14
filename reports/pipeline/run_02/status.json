@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "scope": "isolated_raw_to_registry",
+  "steps": [
+    {
+      "name": "source_brute_et_empreinte",
+      "started_at_utc": "2026-12-14T01:14:23.978386+00:00",
+      "status": "success",
+      "seconds": 3.504216818999339,
+      "completed_at_utc": "2026-12-14T01:14:27.507725+00:00"
+    },
+    {
+      "name": "audit_et_preparation",
+      "started_at_utc": "2026-12-14T01:14:27.540564+00:00",
+      "status": "success",
+      "seconds": 14.871472320999601,
+      "completed_at_utc": "2026-12-14T01:14:42.435386+00:00"
+    },
+    {
+      "name": "initialisation_du_suivi",
+      "started_at_utc": "2026-12-14T01:14:42.486940+00:00",
+      "status": "success",
+      "seconds": 7.123614660000385,
+      "completed_at_utc": "2026-12-14T01:14:50.880501+00:00"
+    },
+    {
+      "name": "entrainement_et_evaluation_validation",
+      "started_at_utc": "2026-12-14T01:14:53.187023+00:00",
+      "status": "success",
+      "seconds": 7.013445102998958,
+      "completed_at_utc": "2026-12-14T01:15:00.250624+00:00"
+    },
+    {
+      "name": "selection_et_sauvegarde",
+      "started_at_utc": "2026-12-14T01:15:00.275833+00:00",
+      "status": "success",
+      "seconds": 0.5780505069997162,
+      "completed_at_utc": "2026-12-14T01:15:00.872527+00:00"
+    },
+    {
+      "name": "enregistrement_et_rechargement_registry",
+      "started_at_utc": "2026-12-14T01:15:00.906906+00:00",
+      "status": "success",
+      "seconds": 4.8668508249993465,
+      "completed_at_utc": "2026-12-14T01:15:05.815778+00:00"
+    }
+  ],
+  "test_partition_evaluated": false,
+  "production_model_replaced": false,
+  "initial_state": {
+    "raw_data_present": false,
+    "model_present": false,
+    "mlflow_database_present": false
+  },
+  "source_mode": "public_download",
+  "completed_at_utc": "2026-12-14T01:15:05.929493+00:00"
+}

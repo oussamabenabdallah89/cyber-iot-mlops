@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-12-14T01:04:04.871441+00:00",
+  "model_name": "cyber-iot-detector",
+  "aliases": {
+    "candidate": "3",
+    "demo": "1"
+  },
+  "versions": [
+    {
+      "version": "3",
+      "run_id": "fd84b45a19824f3286e75003efb0c688",
+      "status": "READY",
+      "tags": {
+        "source_model_sha256": "608574a88c9cd8201231a6215f2f7c2b9b4add74fd1f54da855e7cca5928520d",
+        "eligible_for_review": "false",
+        "origin": "actual_retraining",
+        "http_compatibility": "20_training_references_match"
+      }
+    },
+    {
+      "version": "2",
+      "run_id": "4da87ca071f94086a2c9b4dc06a51bd3",
+      "status": "READY",
+      "tags": {
+        "source_model_sha256": "608574a88c9cd8201231a6215f2f7c2b9b4add74fd1f54da855e7cca5928520d",
+        "eligible_for_review": "false",
+        "origin": "actual_retraining",
+        "http_compatibility": "failed_integer_signature"
+      }
+    },
+    {
+      "version": "1",
+      "run_id": "596d655f93114fc383dbcc98b8b807dc",
+      "status": "READY",
+      "tags": {
+        "source_model_sha256": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+        "inference_check": "20_training_rows_identical"
+      }
+    }
+  ]
+}

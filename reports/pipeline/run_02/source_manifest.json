@@ -1,0 +1,10 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/942/rt-iot2022.zip",
+  "source_page": "https://archive.ics.uci.edu/dataset/942/rt-iot2022",
+  "first_recorded_utc": "2026-12-14T01:14:26.975698+00:00",
+  "archive_sha256": "bcaa24d62abbb1215be576d5cf9c02dfcb0bb7c4c2f5a00e03055afaa1ed109e",
+  "csv_sha256": "956956c09c1764584fa08acd0f6876475626bcedcd6a6b1f8c492c2e9a2089ea",
+  "archive_member": "RT_IOT2022",
+  "csv_bytes": 54781794,
+  "license": "CC BY 4.0"
+}

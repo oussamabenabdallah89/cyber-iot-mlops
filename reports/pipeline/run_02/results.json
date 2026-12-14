@@ -1,0 +1,208 @@
+{
+  "success": true,
+  "completed_at_utc": "2026-12-14T01:15:05.524396+00:00",
+  "parent_run_id": "ae90f544e475480b89bfa7c7fb4e7eea",
+  "experiment_id": "1",
+  "model_name": "cyber-iot-detector-pipeline",
+  "model_version": "1",
+  "model_uri": "models:/cyber-iot-detector-pipeline/1",
+  "source_model_sha256": "019255ec4812f2fd5bbda00bca1357b44af69d49c92e7d31f41e68d46bed631b",
+  "selected_candidate": "random_forest_None",
+  "decision_threshold": 0.46004213097780233,
+  "candidates": [
+    {
+      "name": "logistic_regression_0.1",
+      "family": "logistic_regression",
+      "parameter": 0.1,
+      "run_id": "ab0cc0aa98824755927b7d335bf846a5",
+      "fit_seconds": 0.38447685400024056,
+      "validation": {
+        "average_precision": 0.9738205163582058,
+        "roc_auc": 0.9921177908744869,
+        "precision": 0.9806234203875316,
+        "recall": 0.9216152019002375,
+        "f1": 0.950204081632653,
+        "false_positive_rate": 0.009623430962343096,
+        "confusion_matrix": [
+          [
+            2367,
+            23
+          ],
+          [
+            99,
+            1164
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.7425383789609363
+      },
+      "train": {
+        "average_precision": 0.9729449641595094,
+        "roc_auc": 0.9932388932484575,
+        "precision": 0.9734900245968844,
+        "recall": 0.9403379091869061,
+        "f1": 0.9566268295958104,
+        "false_positive_rate": 0.013526704783154372,
+        "confusion_matrix": [
+          [
+            7074,
+            97
+          ],
+          [
+            226,
+            3562
+          ]
+        ],
+        "rows": 10959,
+        "threshold": 0.7425383789609363
+      }
+    },
+    {
+      "name": "logistic_regression_1.0",
+      "family": "logistic_regression",
+      "parameter": 1.0,
+      "run_id": "a999b4af27b94d729b5e01587d7b81a9",
+      "fit_seconds": 0.6929548629996134,
+      "validation": {
+        "average_precision": 0.9834763307603368,
+        "roc_auc": 0.994311213587891,
+        "precision": 0.9807531380753138,
+        "recall": 0.9279493269992082,
+        "f1": 0.9536208299430431,
+        "false_positive_rate": 0.009623430962343096,
+        "confusion_matrix": [
+          [
+            2367,
+            23
+          ],
+          [
+            91,
+            1172
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.8344995249160911
+      },
+      "train": {
+        "average_precision": 0.98350278125379,
+        "roc_auc": 0.9954241586985714,
+        "precision": 0.9828965517241379,
+        "recall": 0.9406019007391764,
+        "f1": 0.9612842304060434,
+        "false_positive_rate": 0.008645935016036815,
+        "confusion_matrix": [
+          [
+            7109,
+            62
+          ],
+          [
+            225,
+            3563
+          ]
+        ],
+        "rows": 10959,
+        "threshold": 0.8344995249160911
+      }
+    },
+    {
+      "name": "random_forest_12",
+      "family": "random_forest",
+      "parameter": 12,
+      "run_id": "c3644273b7704913a9882f10fb35b893",
+      "fit_seconds": 1.4995066209994548,
+      "validation": {
+        "average_precision": 0.9993951443352633,
+        "roc_auc": 0.9996779932219562,
+        "precision": 0.982690794649882,
+        "recall": 0.9889152810768013,
+        "f1": 0.9857932123125493,
+        "false_positive_rate": 0.009205020920502092,
+        "confusion_matrix": [
+          [
+            2368,
+            22
+          ],
+          [
+            14,
+            1249
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.4800592952773915
+      },
+      "train": {
+        "average_precision": 0.9999727875107519,
+        "roc_auc": 0.9999856058155157,
+        "precision": 0.9934365975321606,
+        "recall": 0.9989440337909187,
+        "f1": 0.9961827036988284,
+        "false_positive_rate": 0.0034862641193696836,
+        "confusion_matrix": [
+          [
+            7146,
+            25
+          ],
+          [
+            4,
+            3784
+          ]
+        ],
+        "rows": 10959,
+        "threshold": 0.4800592952773915
+      }
+    },
+    {
+      "name": "random_forest_None",
+      "family": "random_forest",
+      "parameter": null,
+      "run_id": "8017b49ea5a042edbb00e8f20f1a2458",
+      "fit_seconds": 1.544829768999989,
+      "validation": {
+        "average_precision": 0.9994266292870914,
+        "roc_auc": 0.9996948886393227,
+        "precision": 0.981974921630094,
+        "recall": 0.9920823436262867,
+        "f1": 0.9870027569909413,
+        "false_positive_rate": 0.009623430962343096,
+        "confusion_matrix": [
+          [
+            2367,
+            23
+          ],
+          [
+            10,
+            1253
+          ]
+        ],
+        "rows": 3653,
+        "threshold": 0.46004213097780233
+      },
+      "train": {
+        "average_precision": 0.9999850448210038,
+        "roc_auc": 0.9999920850392221,
+        "precision": 0.9942226890756303,
+        "recall": 0.9994720168954594,
+        "f1": 0.9968404423380727,
+        "false_positive_rate": 0.0030679124250453213,
+        "confusion_matrix": [
+          [
+            7149,
+            22
+          ],
+          [
+            2,
+            3786
+          ]
+        ],
+        "rows": 10959,
+        "threshold": 0.46004213097780233
+      }
+    }
+  ],
+  "registry_reload_predictions_match": true,
+  "reference_rows": 20,
+  "test_partition_evaluated": false,
+  "production_model_replaced": false,
+  "tracking_database": "mlflow.db",
+  "artifact_directory": "artifacts/"
+}
