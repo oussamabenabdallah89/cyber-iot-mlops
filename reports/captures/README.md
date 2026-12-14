@@ -168,8 +168,20 @@ Légende proposée : « Prometheus collecte /metrics à l'adresse interne api:80
 
 Section du rapport : validation de la chaîne de surveillance.
 
-## Visuels à ajouter pendant les prochaines étapes
+## Capture 19 - Comparaison des trois lots
 
-- Dérive : scénario, rapport de détection et mesures correctives.
+![Synthèse calculée de la dérive](19_drift_synthese.jpg)
 
-Ces éléments ne sont pas encore capturés ; ils seront ajoutés après réalisation et vérification des composants correspondants.
+Légende proposée : « La synthèse compare les rapports Evidently : zéro variable signalée pour le contrôle identique et la validation historique ; 49 sur 81 après rééchantillonnage des lignes de validation pour obtenir 90 % UDP. La référence comporte 10 959 lignes de train. »
+
+Section du rapport : scénario de dérive. Capture réelle de notre page de synthèse alimentée par les résultats JSON ; cette page est distincte de l'interface native Evidently. Les lots sont historiques ou simulés, sans observation de trafic récent.
+
+## Capture 20 - Alerte dans Evidently
+
+![Rapport natif Evidently sur le scénario simulé](20_evidently_simulation.jpg)
+
+Légende proposée : « L'export HTML natif Evidently indique Dataset Drift detected, 49 variables signalées sur 81 et une proportion de 0,605, supérieure au seuil global de 0,1. »
+
+Section du rapport : détection et réaction à la dérive. Une alerte sur les entrées ne démontre pas une dégradation du modèle. Les distances numériques et catégorielles ont été contrôlées indépendamment. Aucun réentraînement automatique n'a été lancé.
+
+Total à cette étape : vingt captures réelles et deux figures. Les prochains visuels porteront sur le réentraînement et le rollback, après leur réalisation.

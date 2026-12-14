@@ -14,6 +14,8 @@ for folder in ["captures", "figures"]:
         with Image.open(path) as image:
             size = list(image.size)
         kind = "figure calculée depuis results.json"
+        if folder == "figures" and "drift" in path.name:
+            kind = "figure calculée depuis reports/drift/run_01/summary.json"
         if folder == "captures":
             kind = ("capture réelle de Docker Desktop" if path.name == "08_docker_conteneur.png"
                     else "capture réelle de Coverage.py" if "couverture" in path.name
@@ -21,6 +23,8 @@ for folder in ["captures", "figures"]:
                     else "capture réelle de Prometheus" if "prometheus" in path.name
                     else "capture réelle de GitHub" if "github" in path.name
                     else "capture réelle de MLflow" if "mlflow" in path.name
+                    else "capture réelle de la synthèse de dérive" if "drift_synthese" in path.name
+                    else "capture réelle du rapport Evidently" if "evidently" in path.name
                     else "capture réelle de Swagger UI et de notre API")
         items.append({
             "file": path.relative_to(ROOT).as_posix(), "kind": kind,

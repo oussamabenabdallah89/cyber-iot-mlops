@@ -52,9 +52,34 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  drift:
+    name: Vérifier l’intégration Evidently isolée
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Construire l’environnement de dérive
+        run: docker build -f Dockerfile.drift -t cyber-iot-drift:${{ github.sha }} .
+      - name: Vérifier les exports et distances Evidently
+        run: |
+          mkdir -p reports/ci
+          docker run --rm -v "$PWD/reports/ci:/app/reports/ci" cyber-iot-drift:${{ github.sha }}
+      - name: Conserver la preuve d’intégration
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: evidently-${{ github.sha }}
+          path: |
+            reports/ci/evidently_checks.json
+            reports/ci/evidently_tests.log
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy-test:
     name: Déployer et vérifier le vrai modèle en environnement de test
-    needs: quality
+    needs: [quality, drift]
     if: >-
       github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       && vars.MODEL_BUNDLE_ASSET_ID != '' && vars.MODEL_BUNDLE_SHA256 != ''

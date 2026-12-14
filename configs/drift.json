@@ -1,0 +1,17 @@
+{
+  "policy_id": "drift-policy-01",
+  "reference_partition": "train",
+  "comparison_partition": "validation",
+  "numeric_method": "wasserstein",
+  "numeric_threshold": 0.1,
+  "categorical_method": "jensenshannon",
+  "categorical_threshold": 0.1,
+  "dataset_drift_share": 0.1,
+  "simulation": {
+    "kind": "protocol_mix_bootstrap",
+    "protocol": "udp",
+    "target_share": 0.9,
+    "seed": 42
+  },
+  "interpretation": "Politique expérimentale fixée avant calcul. Distance normalisée de Wasserstein et distance Jensen-Shannon ; pas des p-values. Alerte si au moins 10 % des 81 variables dérivent. La validation est un lot historique, pas une observation récente."
+}

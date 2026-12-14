@@ -1,0 +1,39 @@
+{
+  "verified_at_utc": "2026-12-14T00:03:14.169505+00:00",
+  "base_url": "http://127.0.0.1:8001",
+  "model": {
+    "model_name": "cyber-iot-detector",
+    "model_version": "1",
+    "model_uri": "models:/cyber-iot-detector/1",
+    "model_origin": "mlflow_registry_export",
+    "decision_threshold": 0.46004213097780233,
+    "feature_count": 81,
+    "source_model_sha256": "72c204d0360607c0211fbe13bbded0230010a55042d8c9ff44b8ce22d480130b",
+    "score_description": "Score d'attaque non calibré ; 1 désigne la classe suspecte"
+  },
+  "http_predictions_checked": 20,
+  "reference_scores_and_decisions_match": true,
+  "invalid_request_status": 422,
+  "request_ids": [
+    "ecc14e53b6ed4af5bae3580ab91b8bdb",
+    "8726b54b5bd04d8c96c622d8aee63f24",
+    "25425d57550743d9a0691b3c39ce7aef",
+    "256cf51640034138868a4e461e16664d",
+    "74c2a1a0d9cf43d48649e2c121e9762d",
+    "8780e3b476984f2d9cde144b207535d2",
+    "c20b4fadccba42d7a2195f3887a14d4f",
+    "7c1e4b56e16841ff9a98a24096647094",
+    "b450b8f48e234a73a35715823908f4b8",
+    "2f1a0b85ab444785bbb523a4225e4b08",
+    "6df322d161b042a9a47ba8e43ec5cd87",
+    "fd57d06b844c4f59a184a4e9b54b3aa4",
+    "2f88cd8901b74c9d80434060f406444f",
+    "65225a42122f4d03a04754d9f169706a",
+    "21802be5394e442c8bfd79e8fc8e51b8",
+    "85f70246e0aa451ea578b5e64cdf0b5e",
+    "4429927b77a84a32bb96d662723f869a",
+    "8b3d9d8c0e694e8ebca01a562413a0a8",
+    "380b2c90ac9d46ceb5fe3721b3f15db9",
+    "5e3a92102f06430db5879e0f4adcbb00"
+  ]
+}

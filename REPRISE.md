@@ -1,4 +1,4 @@
-# Point de reprise : observabilité locale
+# Point de reprise : dérive des données
 
 Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : détection de connexions suspectes dans un réseau IoT. Sujet validé par l'enseignant.
 
@@ -10,8 +10,9 @@ Mis à jour le 13 décembre 2026 après le redémarrage. Projet individuel : dé
 - MLflow : quatre runs historiques importés, version 1 de `cyber-iot-detector`, alias `candidate`.
 - API FastAPI : validation stricte de 81 variables, version précise, empreinte et logs JSON.
 - Docker : image construite, conteneur healthy, port local 8001, modèle exporté autonome.
-- 45 tests réussis sous Linux ; couverture combinée de 89,96 %. Les prédictions de référence restent conformes avec le modèle version 1.
-- Dix-huit captures réelles et deux figures, avec légendes et manifeste.
+- Barrière de qualité portée à 52 tests applicatifs ; deux tests d'intégration Evidently séparés. Résultats mesurés : `reports/ci/checks.json` et `evidently_checks.json`.
+- Evidently 0.7.23 : contrôle identique 0/81, validation 0/81, simulation à 90 % UDP 49/81 (alerte). Trois rapports réels, distances contrôlées indépendamment, test final non utilisé.
+- Vingt captures réelles et deux figures, avec légendes et manifeste.
 
 ## Reprise pratique
 
@@ -47,10 +48,18 @@ Les images de supervision sont verrouillées par digest. Les configurations se t
 
 Dépôt public autorisé : https://github.com/oussamabenabdallah89/cyber-iot-mlops. La copie Git indépendante est dans `output/github-repository` ; le dossier principal reste le dossier de travail. Utiliser `scripts/sync_publication.py` avant un commit pour recopier uniquement les fichiers autorisés. Ne pas publier le dépôt parent, les environnements, données et bases locales.
 
-La release model-v1 reste inchangée : archive `output/model-v1.zip`, SHA-256 `121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb`, asset GitHub 876874066. Le binaire du modèle conserve son empreinte d'origine. La CI précédente (run 5) a réussi ; la mise à jour de l'observabilité doit être publiée et son nouveau run vérifié.
+La release model-v1 reste inchangée : archive `output/model-v1.zip`, SHA-256 `121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb`, asset GitHub 876874066. Le binaire du modèle conserve son empreinte d'origine. L'étape d'observabilité est publiée au commit e966d7a. Le run GitHub n° 6 a réussi ses deux jobs, dont la validation Prometheus/Promtool et le déploiement de test. URL : https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49182216294.
+
+## Dérive disponible
+
+Environnement `.venv-drift`, dépendances verrouillées séparément de l'API. Politique fixée dans `configs/drift.json`, méthode et limites dans `reports/drift/etape_drift.md`. Résultats conservés : `reports/drift/run_01/summary.json`, trois exports HTML/JSON, alerte et événements JSONL. Lot simulé : `data/drift/run_01/simulation.csv`, exclu de Git. Aucun entraînement n'a été effectué à cette étape. Le serveur de consultation local utilise le port 8012 ; sa commande figure dans le bilan.
+
+Le script `scripts/run_drift.py` refuse d'écraser les résultats ; pour une reproduction utiliser `--output reports/drift/run_02`. Il vérifie les empreintes train/validation et peut reconstruire ces deux partitions depuis la source figée dans un clone propre. La simulation contient des répétitions, pas de nouvelles observations indépendantes.
 
 ## Prochaine étape
 
-Simulation et détection de dérive des entrées, avec une référence de train et des données de comparaison clairement documentées. Puis réentraînement, rollback et finalisation des livrables. Ne pas utiliser le test final pour régler ces choix.
+Démontrer un réentraînement traçable, une évaluation de candidat et un rollback vers une version vérifiée, puis finaliser les livrables. Ne pas utiliser le test final pour régler ces choix. L'alerte de dérive n'est pas une preuve de dégradation du modèle.
 
 Consulter [le bilan d'observabilité](reports/monitoring/etape_monitoring.md), [le journal](reports/journal_avancement.md) et [les captures](reports/captures/README.md). Continuer à expliquer chaque étape et enregistrer les captures réelles.
+
+Vérification finale : `reports/monitoring/github_execution.json`, `github_checks.json`, `github_deployment.json` et `final_health.json`. Les preuves du dernier run sont enregistrées localement après le commit qu’elles valident, pour la prochaine synchronisation. Les quatre captures de supervision et la configuration sont déjà publiées.

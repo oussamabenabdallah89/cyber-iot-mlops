@@ -1,0 +1,3 @@
+{"timestamp_utc": "2026-12-14T00:18:02.213047+00:00", "level": "INFO", "component": "drift", "event": "batch_compared", "batch": "control", "drifted_count": 0, "feature_count": 81, "policy_id": "drift-policy-01"}
+{"timestamp_utc": "2026-12-14T00:18:08.203336+00:00", "level": "INFO", "component": "drift", "event": "batch_compared", "batch": "validation", "drifted_count": 0, "feature_count": 81, "policy_id": "drift-policy-01"}
+{"timestamp_utc": "2026-12-14T00:18:14.433488+00:00", "level": "WARNING", "component": "drift", "event": "batch_drift_detected", "batch": "simulation", "drifted_count": 49, "feature_count": 81, "policy_id": "drift-policy-01"}

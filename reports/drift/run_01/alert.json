@@ -1,0 +1,9 @@
+{
+  "policy_id": "drift-policy-01",
+  "batch": "simulation",
+  "data_drift": true,
+  "drifted_share": 0.6049382716049383,
+  "model_performance_degradation_proven": false,
+  "automatic_retraining": false,
+  "action": "Investigation et collecte d'étiquettes ; aucun réentraînement ni remplacement automatique"
+}

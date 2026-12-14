@@ -1,9 +1,11 @@
 # Contexte explicite : aucun environnement, donnée brute, secret ni journal local.
 **
 !Dockerfile
+!Dockerfile.drift
 !README.md
 !requirements-docker-lock.txt
 !requirements-dev-lock.txt
+!requirements-drift-lock.txt
 !.coveragerc
 !pyproject.toml
 !src/

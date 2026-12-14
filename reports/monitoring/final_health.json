@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-14T00:08:22.214661+00:00",
+  "services": {
+    "api": {
+      "url": "http://127.0.0.1:8001/ready",
+      "http_status": 200,
+      "details": {
+        "status": "ready",
+        "model_name": "cyber-iot-detector",
+        "model_version": "1"
+      }
+    },
+    "prometheus": {
+      "url": "http://127.0.0.1:9090/-/ready",
+      "http_status": 200
+    },
+    "loki": {
+      "url": "http://127.0.0.1:3100/ready",
+      "http_status": 200
+    },
+    "grafana": {
+      "url": "http://127.0.0.1:3000/api/health",
+      "http_status": 200,
+      "details": {
+        "database": "ok",
+        "version": "13.4.0",
+        "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+      }
+    }
+  }
+}

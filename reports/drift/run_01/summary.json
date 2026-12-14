@@ -1,0 +1,1787 @@
+{
+  "completed_at_utc": "2026-12-14T00:18:14.534112+00:00",
+  "success": true,
+  "policy_sha256": "4764bcdd3a1ac27ed8eab4e7e6226eeb47c9a79f7b3a0230de45015fbd8d3d70",
+  "serving_schema_sha256": "e3409d1da03137dac7d09b6d354c001f8870e77f209ad33a1f7a6b6f0084e94b",
+  "input_files": {
+    "train": {
+      "path": "data/processed/experimentation_01/train.csv",
+      "sha256": "552d3931d3a8b8c993cf54c79bdd69b1d4df184f29e7e1626853957cd9d48907"
+    },
+    "validation": {
+      "path": "data/processed/experimentation_01/validation.csv",
+      "sha256": "d381df2b91463f5a45036a05a1d3651767321881ff9b656f233823d24872b6c4"
+    }
+  },
+  "simulation_file": {
+    "path": "data/drift/run_01/simulation.csv",
+    "sha256": "7757888628e8635b01c842d2d46e68706965c10d9cd7d037084b833e7251816a"
+  },
+  "overlapping_reference_comparison_groups": 0,
+  "test_partition_used": false,
+  "simulation_duplicate_rows": 1973,
+  "protocol_counts": {
+    "reference": {
+      "tcp": 6460,
+      "udp": 4483,
+      "icmp": 16
+    },
+    "validation": {
+      "tcp": 2068,
+      "udp": 1578,
+      "icmp": 7
+    },
+    "simulation": {
+      "udp": 3288,
+      "tcp": 363,
+      "icmp": 2
+    }
+  },
+  "python": "3.12.3",
+  "packages": {
+    "evidently": "0.7.23",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "reports": [
+    {
+      "reference_rows": 10959,
+      "current_rows": 10959,
+      "feature_count": 81,
+      "drifted_count": 0,
+      "drifted_share": 0.0,
+      "dataset_drift": false,
+      "columns": [
+        {
+          "feature": "proto",
+          "method": "jensenshannon",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "service",
+          "method": "jensenshannon",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_duration",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "down_up_ratio",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_FIN_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_SYN_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_RST_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_ACK_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_CWR_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_ECE_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "payload_bytes_per_second",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.min",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.max",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.tot",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.avg",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.std",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_last_window_size",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        }
+      ],
+      "label": "control",
+      "evidently_matches_independent_check": true
+    },
+    {
+      "reference_rows": 10959,
+      "current_rows": 3653,
+      "feature_count": 81,
+      "drifted_count": 0,
+      "drifted_share": 0.0,
+      "dataset_drift": false,
+      "columns": [
+        {
+          "feature": "proto",
+          "method": "jensenshannon",
+          "score": 0.017013835703408076,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "service",
+          "method": "jensenshannon",
+          "score": 0.022593301333135325,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_duration",
+          "method": "wasserstein",
+          "score": 0.019930984461557114,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.017951507403420483,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.014805285838781827,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.013030139315910187,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.01284682796540783,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.014489906480242737,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.017405402148354347,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.015590884024423156,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "down_up_ratio",
+          "method": "wasserstein",
+          "score": 0.035201364120451245,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.023354465339441466,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.04337671922609172,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.04901281297200957,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.01906206977767231,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.0450425445453573,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.04788989977507087,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_FIN_flag_count",
+          "method": "wasserstein",
+          "score": 0.0291791636803253,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_SYN_flag_count",
+          "method": "wasserstein",
+          "score": 0.053759057261351634,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_RST_flag_count",
+          "method": "wasserstein",
+          "score": 0.03969864382157565,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.030511242300252324,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.020527614266620076,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_ACK_flag_count",
+          "method": "wasserstein",
+          "score": 0.020809349356694554,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.005470784099733939,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_CWR_flag_count",
+          "method": "wasserstein",
+          "score": 0.03253548659632542,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_ECE_flag_count",
+          "method": "wasserstein",
+          "score": 0.02836065610781563,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.04868976465985707,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.03503229309816912,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.01952959218956859,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.022588834750679715,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.03727176183385455,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.049901517493849176,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.03238707060144914,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.014891915987097307,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.03499462873876807,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.03839058038897631,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.03896895942276394,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.03427800906470167,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.015813709912211902,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.03654972931117534,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.03858216597108616,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.015814832532514145,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.024580874734811606,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.01976178310116711,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.02744563849962009,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.024054633932607476,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.017280800982952198,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.023157948418160372,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.0349663747830708,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.023488411535583786,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.02500150412023379,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.min",
+          "method": "wasserstein",
+          "score": 0.019187126440247313,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.max",
+          "method": "wasserstein",
+          "score": 0.02600151190295909,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.tot",
+          "method": "wasserstein",
+          "score": 0.019931784446550027,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.avg",
+          "method": "wasserstein",
+          "score": 0.028091252983955144,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.std",
+          "method": "wasserstein",
+          "score": 0.02633224687347384,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "payload_bytes_per_second",
+          "method": "wasserstein",
+          "score": 0.021246193853339274,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.023119994552676906,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.019028968620704568,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.024274226292071547,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.018262982786549396,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.018084208575993473,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.03138824819858129,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.015667319632621995,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.030680295838886956,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.009907368567225662,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.023917315414203645,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.min",
+          "method": "wasserstein",
+          "score": 0.017676207671425047,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.max",
+          "method": "wasserstein",
+          "score": 0.017154353039277714,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.tot",
+          "method": "wasserstein",
+          "score": 0.01791204095543884,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.avg",
+          "method": "wasserstein",
+          "score": 0.018699937814836674,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.std",
+          "method": "wasserstein",
+          "score": 0.013736475540364291,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.min",
+          "method": "wasserstein",
+          "score": 0.02246092914345107,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.max",
+          "method": "wasserstein",
+          "score": 0.02548488899621083,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.tot",
+          "method": "wasserstein",
+          "score": 0.02174886574352366,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.avg",
+          "method": "wasserstein",
+          "score": 0.02394302722793878,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.std",
+          "method": "wasserstein",
+          "score": 0.025950118425133027,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.049762519177915465,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.04575415993683464,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_last_window_size",
+          "method": "wasserstein",
+          "score": 0.012649749598636758,
+          "threshold": 0.1,
+          "drift_detected": false
+        }
+      ],
+      "label": "validation",
+      "evidently_matches_independent_check": true
+    },
+    {
+      "reference_rows": 10959,
+      "current_rows": 3653,
+      "feature_count": 81,
+      "drifted_count": 49,
+      "drifted_share": 0.6049382716049383,
+      "dataset_drift": true,
+      "columns": [
+        {
+          "feature": "proto",
+          "method": "jensenshannon",
+          "score": 0.3793582675834175,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "service",
+          "method": "jensenshannon",
+          "score": 0.36987979058311327,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_duration",
+          "method": "wasserstein",
+          "score": 0.04523209863677241,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.08886240735639059,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.10132560195375039,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.036023207904623995,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_data_pkts_tot",
+          "method": "wasserstein",
+          "score": 0.07177565046275848,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.07510890043730106,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.07611124683742887,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_per_sec",
+          "method": "wasserstein",
+          "score": 0.07388254961971233,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "down_up_ratio",
+          "method": "wasserstein",
+          "score": 0.5133766595716078,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.1847489634796934,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.9368853808087392,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.9805819259715672,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_header_size_tot",
+          "method": "wasserstein",
+          "score": 0.10411395645229346,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_header_size_min",
+          "method": "wasserstein",
+          "score": 0.9092137387681266,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_header_size_max",
+          "method": "wasserstein",
+          "score": 0.9343566678868512,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_FIN_flag_count",
+          "method": "wasserstein",
+          "score": 0.5298650579014399,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_SYN_flag_count",
+          "method": "wasserstein",
+          "score": 0.9603488732538049,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_RST_flag_count",
+          "method": "wasserstein",
+          "score": 0.5801791383507472,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.26549736223404635,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_PSH_flag_count",
+          "method": "wasserstein",
+          "score": 0.1270625486377096,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_ACK_flag_count",
+          "method": "wasserstein",
+          "score": 0.14686172462951608,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.05881092907213236,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_URG_flag_count",
+          "method": "wasserstein",
+          "score": 0.0,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_CWR_flag_count",
+          "method": "wasserstein",
+          "score": 0.0484249102829036,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_ECE_flag_count",
+          "method": "wasserstein",
+          "score": 0.04726776017969314,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.7565285190773573,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.2414276214173116,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.0350829681596262,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.18098407819558054,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.2963909064301446,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.7475638571996048,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.36788428224709485,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.054229805081839985,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.23693988070591362,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.3802192815922585,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_pkts_payload.min",
+          "method": "wasserstein",
+          "score": 0.7165065425014221,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_pkts_payload.max",
+          "method": "wasserstein",
+          "score": 0.3760698791249083,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_pkts_payload.tot",
+          "method": "wasserstein",
+          "score": 0.05181703409675952,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_pkts_payload.avg",
+          "method": "wasserstein",
+          "score": 0.20510390738309958,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_pkts_payload.std",
+          "method": "wasserstein",
+          "score": 0.336265966484579,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.01921441580133393,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.4279785230147928,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.04539687836527509,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.23122803711296702,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.41114545255465706,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_iat.min",
+          "method": "wasserstein",
+          "score": 0.046934440071231306,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.max",
+          "method": "wasserstein",
+          "score": 0.18050592411457478,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_iat.tot",
+          "method": "wasserstein",
+          "score": 0.036769066506516616,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_iat.avg",
+          "method": "wasserstein",
+          "score": 0.14076934993300183,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_iat.std",
+          "method": "wasserstein",
+          "score": 0.15662235198247998,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_iat.min",
+          "method": "wasserstein",
+          "score": 0.047249161841833594,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.max",
+          "method": "wasserstein",
+          "score": 0.42578783427283484,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_iat.tot",
+          "method": "wasserstein",
+          "score": 0.04524935319218387,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "flow_iat.avg",
+          "method": "wasserstein",
+          "score": 0.3032410812893491,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "flow_iat.std",
+          "method": "wasserstein",
+          "score": 0.3984485306207921,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "payload_bytes_per_second",
+          "method": "wasserstein",
+          "score": 0.08302575435744405,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.3227961456308208,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_subflow_pkts",
+          "method": "wasserstein",
+          "score": 0.14795222573458314,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.11956588425717907,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_subflow_bytes",
+          "method": "wasserstein",
+          "score": 0.06889095728886234,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.019375125120297116,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_bytes",
+          "method": "wasserstein",
+          "score": 0.07439421120131727,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.018532845562271628,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_packets",
+          "method": "wasserstein",
+          "score": 0.08481150995156582,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.028373936207542434,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "bwd_bulk_rate",
+          "method": "wasserstein",
+          "score": 0.1309444570004492,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "active.min",
+          "method": "wasserstein",
+          "score": 0.19211528745216014,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "active.max",
+          "method": "wasserstein",
+          "score": 0.08620685885488984,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.tot",
+          "method": "wasserstein",
+          "score": 0.03799890425136387,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "active.avg",
+          "method": "wasserstein",
+          "score": 0.13439938937691862,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "active.std",
+          "method": "wasserstein",
+          "score": 0.02641911074604316,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.min",
+          "method": "wasserstein",
+          "score": 0.42359246441887216,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "idle.max",
+          "method": "wasserstein",
+          "score": 0.42085248459355207,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "idle.tot",
+          "method": "wasserstein",
+          "score": 0.045206500690914996,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "idle.avg",
+          "method": "wasserstein",
+          "score": 0.42456032167258567,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "idle.std",
+          "method": "wasserstein",
+          "score": 0.07700943180525754,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "fwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.9572114584735502,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "bwd_init_window_size",
+          "method": "wasserstein",
+          "score": 0.7737568914128586,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "fwd_last_window_size",
+          "method": "wasserstein",
+          "score": 0.11086031721632474,
+          "threshold": 0.1,
+          "drift_detected": true
+        }
+      ],
+      "label": "simulation",
+      "evidently_matches_independent_check": true
+    }
+  ],
+  "action": "Investigation et collecte d'étiquettes ; aucun réentraînement ni remplacement automatique"
+}

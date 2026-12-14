@@ -1,5 +1,7 @@
 .venv/
 .venv-mlflow/
+.venv-drift/
+data/drift/
 runtime/
 __pycache__/
 .pytest_cache/

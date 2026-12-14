@@ -180,6 +180,26 @@
     "file_modified_utc": "2026-12-13T23:56:46.161953+00:00"
   },
   {
+    "file": "reports/captures/19_drift_synthese.jpg",
+    "kind": "capture réelle de la synthèse de dérive",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "4c8d18d2d32f8a5655817d933ed684a612db51ea9a638245e9bc196c8c702d81",
+    "file_modified_utc": "2026-12-14T00:23:10.341651+00:00"
+  },
+  {
+    "file": "reports/captures/20_evidently_simulation.jpg",
+    "kind": "capture réelle du rapport Evidently",
+    "size_px": [
+      1265,
+      712
+    ],
+    "sha256": "1e6d36df52cc5246364e07e174bb1d2af9f3430227e23a1dd0039c997aa52230",
+    "file_modified_utc": "2026-12-14T00:23:14.058400+00:00"
+  },
+  {
     "file": "reports/figures/01_comparaison_validation.png",
     "kind": "figure calculée depuis results.json",
     "size_px": [

@@ -1,0 +1,5 @@
+# Rapport de dérive uniquement ; aucun changement des dépendances du modèle servi.
+evidently==0.7.23
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1

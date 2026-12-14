@@ -90,3 +90,8 @@ docker compose -f docker-compose.yml -f compose.monitoring.yml stop
 ```
 
 Après restauration de la release du modèle depuis un dépôt neuf, `start_monitoring.ps1` crée le secret local et démarre cette même configuration. Les tests d'instrumentation et la validation Prometheus/Promtool sont intégrés au workflow GitHub Actions ; le déploiement éphémère de CI reste celui de l'API seule. La pile complète est vérifiée localement par `check_monitoring.py`.
+
+
+## Validation GitHub après publication
+
+Le commit e966d7a est publié. Le [run GitHub Actions n° 6](https://github.com/oussamabenabdallah89/cyber-iot-mlops/actions/runs/49182216294) réussit ses deux jobs : qualité et déploiement de test. La validation Prometheus/Promtool réussit également. L'artefact de qualité confirme 45 tests sans saut et 89,96 % de couverture ; celui de déploiement confirme les 20 références conformes et le rejet 422. Leurs archives ont été téléchargées et leurs empreintes vérifiées. Les preuves du run final sont conservées localement dans ce dossier, après le commit qu'elles valident.

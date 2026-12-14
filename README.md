@@ -14,7 +14,7 @@ Classifier un flux réseau en normal ou suspect, comparer deux modèles, puis d�
 
 La Random Forest retenue détecte 1 258 attaques sur 1 262 et produit 23 fausses alertes sur 2 391 connexions normales du test dédupliqué. Ces résultats expérimentaux ne constituent pas une validation en réseau réel.
 
-MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API charge cette version précise et valide les requêtes. Les contrôles actuels comptent 45 tests sans saut et 89,96 % de couverture combinée sous Linux du cœur applicatif et de l'ingestion. La CI/CD GitHub Actions est démontrée, avec construction et déploiement de test. Prometheus, Grafana, Loki et Alloy assurent maintenant la supervision locale : métriques techniques/ML, dashboard et logs corrélés. La dérive, le réentraînement, le rollback et le suivi automatique de tous les futurs entraînements restent à intégrer.
+MLflow est opérationnel : quatre runs historiques importés et version 1 du modèle enregistrée avec l'alias `candidate`. L'API charge cette version précise et valide les requêtes. La barrière de qualité comprend maintenant 52 tests applicatifs sans saut ; deux tests d'intégration Evidently supplémentaires s'exécutent dans un environnement séparé. Les mesures exactes de couverture figurent dans `reports/ci/checks.json`. La CI/CD GitHub Actions est démontrée, avec construction et déploiement de test. Prometheus, Grafana, Loki et Alloy assurent la supervision locale : métriques techniques/ML, dashboard et logs corrélés. Evidently détecte la dérive simulée de 49 variables sur 81, contre zéro sur la validation historique. Le réentraînement, le rollback et le suivi automatique de tous les futurs entraînements restent à intégrer.
 
 Consulter [le journal explicatif](reports/journal_avancement.md), [le bilan MLflow](reports/mlflow/etape_mlflow.md), [le bilan API](reports/api/etape_api.md), [le bilan Docker](reports/docker/etape_docker.md) et [les captures et figures du rapport](reports/captures/README.md).
 
@@ -126,10 +126,15 @@ L'audit contrôle les étiquettes, les valeurs manquantes et infinies, les doubl
 - Jeu historique ; aucune fréquence d'actualisation garantie identifiée sur la fiche UCI. La démonstration utilisera un rejeu, pas une capture réseau en direct.
 - Les performances sur ce jeu ne prouvent pas une efficacité sur un réseau réel différent.
 
+## Dérive des données
+
+Les rapports Evidently comparent les entrées de train avec un contrôle identique, la validation historique et un rééchantillonnage à 90 % UDP. Les seuils ont été fixés avant calcul. Le test final reste à l'écart ; l'alerte n'établit pas une baisse de performance. Voir [la méthode, les résultats et les commandes](reports/drift/etape_drift.md), [la synthèse HTML](reports/drift/run_01/index.html) et [l'alerte structurée](reports/drift/run_01/alert.json).
+
+Evidently utilise `.venv-drift` et `requirements-drift-lock.txt`. La CI dispose d'un job séparé et le déploiement de test attend les contrôles applicatifs et Evidently. Le pipeline local `scripts/ci_local.py` vérifie également les deux environnements depuis une copie propre. Il ne remplace pas la génération du rapport métier.
+
 ## Suite prévue
 
-1. Simuler et détecter une dérive des entrées, puis en analyser les conséquences.
-2. Démontrer réentraînement, rollback et pipeline complet en une commande.
-3. Finaliser rapport, présentation et vidéo à partir des résultats réels.
+1. Démontrer réentraînement, rollback et pipeline complet en une commande.
+2. Finaliser rapport, présentation et vidéo à partir des résultats réels.
 
 Architecture cible : CSV UCI → ingestion → validation/préparation → entraînement → MLflow → API Docker → métriques/logs et analyse de dérive.

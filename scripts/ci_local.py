@@ -39,7 +39,7 @@ def main():
         clean = Path(temporary).resolve()
         if not clean.is_relative_to((ROOT / "output").resolve()):
             raise ValueError("Dossier de test hors du projet")
-        roots = ["Dockerfile", ".dockerignore", ".coveragerc", "pyproject.toml", "README.md",
+        roots = ["Dockerfile", "Dockerfile.drift", "requirements-drift-lock.txt", ".dockerignore", ".coveragerc", "pyproject.toml", "README.md",
                  "docker-compose.yml", "compose.monitoring.yml", "requirements-docker-lock.txt", "requirements-dev-lock.txt"]
         files = [ROOT / name for name in roots]
         for folder in ["src", "scripts", "tests", "configs", "examples", ".github", "monitoring"]:
@@ -62,6 +62,10 @@ def main():
         checks = json.loads((report / "checks.json").read_text(encoding="utf-8"))
         if not checks["success"]:
             raise RuntimeError("Barrière de qualité non satisfaite")
+        run(["docker", "build", "-f", "Dockerfile.drift", "-t", "cyber-iot-drift:ci-local", "."], clean)
+        run(["docker", "run", "--rm", "--mount", f"type=bind,source={report},target=/app/reports/ci",
+             "cyber-iot-drift:ci-local"], clean)
+        proof["evidently_integration"] = json.loads((report / "evidently_checks.json").read_text(encoding="utf-8"))
         prometheus = "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
         promtool = ["docker", "run", "--rm", "--entrypoint", "/bin/promtool", "--workdir", "/etc/prometheus",
                     "--mount", f"type=bind,source={clean / 'monitoring/prometheus'},target=/etc/prometheus,readonly", prometheus]

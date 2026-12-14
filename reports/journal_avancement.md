@@ -75,3 +75,19 @@
 **Interprétation.** Les 30 % de décisions suspectes de la démonstration ne sont ni une précision ni une fréquence réelle d'attaques. Les vraies étiquettes récentes manquent. Les seuils d'alerte sont des choix expérimentaux et aucune notification externe n'est envoyée. Voir [le bilan et les commandes](monitoring/etape_monitoring.md).
 
 **Suite.** Publier la configuration et les preuves, vérifier la CI actualisée, puis passer à la simulation et à la détection de dérive.
+
+**Validation finale de l’étape 7.** Publication au commit e966d7a ; run GitHub n° 6 réussi, y compris validation Prometheus et déploiement de test. Les services locaux répondent après reprise et les preuves finales sont enregistrées. Prochaine étape : dérive des données.
+
+## Étape 8 - Dérive avec Evidently
+
+**Ce qui a été fait.** Environnement Evidently 0.7.23 isolé, politique de distances fixée avant calcul, trois rapports HTML/JSON et contrôle indépendant de toutes les distances avec SciPy. La simulation rééchantillonne des lignes entières de validation à 90 % UDP. Les empreintes train/validation sont vérifiées et le test final n'est pas utilisé. Deux tests réels d'intégration Evidently disposent de leur propre image et job CI ; sept tests de dérive portent le total applicatif à 52.
+
+**Pourquoi.** Démontrer qu'un changement de composition des entrées peut être repéré et tracé, avant de décider d'un éventuel réentraînement.
+
+**Résultat.** Contrôle identique : zéro variable signalée sur 81. Validation historique : zéro sur 81. Simulation : 49 sur 81, soit 60,49 %, avec déclenchement d'une alerte au seuil global de 10 %. La simulation comporte 1 973 répétitions de groupes au-delà de leur première occurrence. Les seuils n'ont pas été réajustés pour obtenir ces résultats. Deux captures réelles sont enregistrées ; total : vingt captures et deux figures.
+
+**Interprétation.** Il s'agit d'une dérive des entrées sur un scénario historique simulé. Aucune baisse de performance ni dérive de concept n'est démontrée, aucun modèle n'est remplacé automatiquement. La réaction proposée commence par la qualité et la provenance du lot puis l'obtention d'étiquettes. Voir [le bilan détaillé](drift/etape_drift.md).
+
+**Suite.** Vérifier la CI actualisée, puis réaliser réentraînement traçable, évaluation du candidat et rollback.
+
+**Validation locale de l'étape 8.** Copie propre sous Linux : 52 tests, zéro saut, Ruff et 90,83 % de couverture combinée ; deux tests Evidently supplémentaires réussis. Promtool et déploiement de test avec 20 références conformes réussis. L'environnement éphémère est supprimé ; les services de démonstration restent disponibles.

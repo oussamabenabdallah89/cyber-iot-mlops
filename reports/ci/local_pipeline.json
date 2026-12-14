@@ -1,13 +1,25 @@
 {
-  "recorded_at_utc": "2026-12-13T23:16:51.791765+00:00",
+  "recorded_at_utc": "2026-12-14T00:24:07.526279+00:00",
   "success": true,
   "execution": "local Docker, pas une exécution GitHub Actions",
   "clean_context_without_model_before_tests": true,
+  "evidently_integration": {
+    "recorded_at_utc": "2026-12-14T00:24:34.411737+00:00",
+    "success": true,
+    "system": "Linux",
+    "python": "3.12.16",
+    "evidently": "0.7.23",
+    "tests_run": 2,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "scope": "Intégration Evidently sur données synthétiques, distincte du rapport RT-IoT2022"
+  },
   "coverage_gate_negative_control_exit_code": 2,
   "model_archive_sha256": "121b7d52cdcbb30664a6a8b11106b6468cd30d661d560624b45f97bbc8ba93fb",
-  "runtime_image_id": "sha256:504cffe741e515c392865aaa215a68a1580a4d6f5b42e1bd80d6484a3408212d",
+  "runtime_image_id": "sha256:721811924a25750aac73cf4bb5be95f7921eeb38918d630793b1e1d9f8195fd8",
   "checks": {
-    "recorded_at_utc": "2026-12-13T23:17:02.188920+00:00",
+    "recorded_at_utc": "2026-12-14T00:24:16.230765+00:00",
     "success": true,
     "python": "3.12.16",
     "system": "Linux",
@@ -15,11 +27,11 @@
       "coverage": "7.18.0",
       "ruff": "0.17.7"
     },
-    "tests_run": 40,
+    "tests_run": 52,
     "skipped": 0,
     "failures": 0,
     "errors": 0,
-    "coverage_percent": 89.21832884097034,
+    "coverage_percent": 90.82774049217002,
     "coverage_minimum": 80.0,
     "lint_passed": true,
     "coverage_scope": [
@@ -28,5 +40,5 @@
     ]
   },
   "ephemeral_environment_removed": true,
-  "source_snapshot_sha256": "e7aa5d302ab2f3a737a363aa481b5e988940cd36d5fec31f6ac73addc14f6e97"
+  "source_snapshot_sha256": "80babe23e8cd9ccd66e4a69d60612f7a768e40f9d78fb48ca5081daa8141fcb3"
 }
